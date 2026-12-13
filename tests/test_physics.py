@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import json
 import math
+from pathlib import Path
 import unittest
 
 import numpy as np
@@ -42,6 +44,14 @@ class ChargeStatePhysicsTests(unittest.TestCase):
             with self.subTest(fermi=fermi):
                 actual = min(self.intercepts, key=lambda q: formation_energy(fermi, q, self.intercepts[q]))
                 self.assertEqual(actual, expected)
+
+    def test_only_internal_boundaries_have_two_minima(self):
+        for energy, expected in [(0, {0}), (1.43, {0, -1}), (2.14, {-1, -2}), (5.34, {-2})]:
+            values = {q: formation_energy(energy, q, intercept)
+                      for q, intercept in self.intercepts.items()}
+            lowest = min(values.values())
+            tied = {q for q, value in values.items() if abs(value - lowest) < 1e-12}
+            self.assertEqual(tied, expected, energy)
 
     def test_energy_zero_does_not_change_charge_stability(self):
         shifted = derive_intercepts(1.43, 2.14, neutral_offset=12.3)
@@ -124,6 +134,19 @@ class ParityAndMixingPhysicsTests(unittest.TestCase):
 
 
 class HyperfinePhysicsTests(unittest.TestCase):
+    def test_principal_value_and_span_errors_from_the_input_table(self):
+        rows = json.loads((Path(__file__).resolve().parents[1] / "data/hyperfine.json").read_text())["rows"]
+        values = {}
+        for row in rows:
+            tensor = axial_tensor(row["a_parallel_MHz"], row["a_perp_MHz"], row["theta_deg"])
+            values[row["isotope"], row["method"]] = np.linalg.eigvalsh(tensor)
+        for isotope, mae, span_error in [("13C", [17.2, 6.2 / 3], [3., 4.]),
+                                         ("29Si", [7.9 / 3, 17.3], [1.4, 2.4])]:
+            experiment = values[isotope, "experiment"]
+            theories = np.stack([values[isotope, key] for key in ("lda_no_core", "hse06_core")])
+            np.testing.assert_allclose(np.mean(abs(theories - experiment), axis=1), mae)
+            np.testing.assert_allclose(abs(np.ptp(theories, axis=1) - np.ptp(experiment)), span_error)
+
     def test_axial_frame_and_quarter_turn(self):
         np.testing.assert_allclose(axial_tensor(66.2, 30.2), np.diag([30.2, 30.2, 66.2]), atol=1e-12)
         np.testing.assert_allclose(axial_tensor(66.2, 30.2, theta_deg=90.0), np.diag([66.2, 30.2, 30.2]), atol=1e-12)

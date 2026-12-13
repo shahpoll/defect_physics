@@ -1,7 +1,7 @@
-# Exercise 3: hyperfine-table comparison
+# Exercise 3. Hyperfine couplings in neutral SiV⁰
 
-- **Questions:** isotropic vs anisotropic agreement? Does the newer theory improve both isotopes?
-- **Calculation:** checked reanalysis of published principal constants; no new electron spin density or EPR spectrum simulation.
+- Does the newer calculation agree more closely with both isotope measurements?
+- The exercise reanalyzes published principal constants in Table I for neutral SiV⁰.
 - **Source:** [Gali-Maze, arXiv v2](https://arxiv.org/pdf/1310.2137v2), Sec. II, Eqs. (1)-(2), PDF p. 2; Sec. III D / Table I, PDF p. 6.
 - Table I: experimental values from paper Ref. 15; older LDA values from Ref. 35. Transcription only; no independent measurement or recomputation.
 
@@ -9,19 +9,25 @@
 
 - Axial, real symmetric tensor; unit vector u along parallel principal axis:
 
-\[
-A=A_\perp\mathbf1+(A_\parallel-A_\perp)uu^T,
-\quad A_{\mathrm{iso}}=\frac{\operatorname{tr}A}{3}
-=\frac{A_\parallel+2A_\perp}{3},
-\quad T=A-A_{\mathrm{iso}}\mathbf1.
-\]
+$$
+A=A_\perp\mathbf1+(A_\parallel-A_\perp)uu^T.
+$$
+
+$$
+A_{\mathrm{iso}}=\frac{\operatorname{tr}A}{3}
+=\frac{A_\parallel+2A_\perp}{3}.
+$$
+
+$$
+T=A-A_{\mathrm{iso}}\mathbf1.
+$$
 
 - A, T: MHz; traceless anisotropic part: tr T = 0.
-- Illustrative Cartesian matrices: z along defect [111]; table's polar angle θ; chosen azimuth φ = 0.
-- **Missing orientation input:** Table I gives no unique 3D orientation for every tensor. φ = 0 is a coordinate choice; principal values and A_iso unchanged.
+- The illustrative matrices take [111] as the z axis, the Table I polar angles (including 35.3° for the experimental ¹³C row) and an assumed azimuth of zero.
+- The principal values alone cannot verify the crystallographic orientation of the measured tensor.
 - Theory labels retained: LDA-nocp, HSE06-cp.
 - Tabulated signs retained; no additional claim about independently measured signs.
-- Silicon label: **29Si**, following Table I + discussion. Apparent 28Si wording discrepancy elsewhere preserved in main notes.
+- The introduction and methods of [arXiv v2](https://arxiv.org/pdf/1310.2137v2) name ²⁸Si. The corresponding passages in the [published article](https://doi.org/10.1103/PhysRevB.88.235205) use ²⁹Si, consistent with Table I.
 
 ## Result
 
@@ -39,13 +45,13 @@ A=A_\perp\mathbf1+(A_\parallel-A_\perp)uu^T,
 - Experimental principal-value span: **13C 36.0 MHz**; **29Si 2.6 MHz** → carbon more anisotropic in this comparison.
 - Close A_iso alone ≠ complete tensor agreement.
 
-![Reported hyperfine constants, derived averages, and differences from experiment](../runs/first_study/hyperfine/hyperfine_comparison.png)
+![Reported hyperfine constants, derived averages, and differences from experiment](../../runs/first_study/hyperfine/hyperfine_comparison.png)
 
 - Principal-value mean absolute error; repeated perpendicular eigenvalue counted twice:
 
-\[
+$$
 \mathrm{MAE}=\frac{|\delta A_\parallel|+2|\delta A_\perp|}{3}.
-\]
+$$
 
 - δA = theory − experiment, in MHz.
 
@@ -57,7 +63,7 @@ A=A_\perp\mathbf1+(A_\parallel-A_\perp)uu^T,
 - HSE06-cp signed component errors, parallel / perpendicular:
   - 13C: **+1.8 / −2.2 MHz**.
   - 29Si: **+15.7 / +18.1 MHz**.
-- Better carbon agreement; worse silicon agreement.
+- The carbon principal-value span is 36.0 MHz in experiment, 39.0 MHz for LDA-nocp and 40.0 MHz for HSE06-cp. Its error increases from 3.0 to 4.0 MHz even as the mean absolute error of the three principal values falls.
 - Hyperfine comparison: evidence for an electronic-structure assignment + visible quantitative mismatch.
 
 ## Checks
@@ -68,14 +74,13 @@ A=A_\perp\mathbf1+(A_\parallel-A_\perp)uu^T,
 
 ## Missing inputs / next question
 
-- Source emphasizes core polarization, but theory columns also change functional + supercell size.
-- **Missing controlled comparison:** otherwise matched calculations with/without core term; table cannot assign improvement/deterioration to core polarization alone.
-- **Missing uncertainty:** no error bars for a statistical-significance claim.
-- Next question: core-term contribution for each isotope? Requires additional electronic-structure calculations + suitable hyperfine implementation; table manipulation insufficient.
+- The Table I caption attributes 26% of the HSE06 carbon Fermi-contact term to core spin polarization. This fraction describes the contact term itself.
+- The functional and cell size also change. How much of the improved agreement survives if only the core contribution changes?
+- Table I gives no uncertainty estimates for this comparison.
 
 ## Files / rerun
 
-- Transcription + coordinate choice: [hyperfine.json](../data/hyperfine.json).
-- Results: [derived quantities and errors](../runs/first_study/hyperfine/hyperfine_derived_quantities.csv), [illustrative tensors](../runs/first_study/hyperfine/illustrative_tensor_elements.csv), [checks](../runs/first_study/hyperfine/metrics.json).
-- Input/code snapshots + result hashes: [public provenance](../references/public_provenance.md) ([JSON](../references/public_provenance.json)). Original execution records local and unchanged; public record omits machine paths and commands.
-- Commands: [README](../README.md#reproduce-the-calculations).
+- Transcription + coordinate choice: [hyperfine.json](../../data/hyperfine.json).
+- Results: [derived quantities and errors](../../runs/first_study/hyperfine/hyperfine_derived_quantities.csv), [illustrative tensors](../../runs/first_study/hyperfine/illustrative_tensor_elements.csv), [checks](../../runs/first_study/hyperfine/metrics.json).
+- Input/code snapshots + result hashes: [public provenance](../../references/public_provenance.md) ([JSON](../../references/public_provenance.json)). Original execution records local and unchanged; public record omits machine paths and commands.
+- Commands: [README](../../README.md#reproduce-the-calculations).

@@ -143,8 +143,8 @@ class Publication:
         self.site_sections = [s for s in self.sections if s.get("site_enabled", True)]
         self.by_id = {section["id"]: section for section in self.sections}
         self.by_path = {self.local_path(section["path"]): section for section in self.sections}
-        # Site drafts retain the canonical Markdown's relative-link base. Print
-        # always reads section.path; an HTML revision cannot replace print text.
+        # Each document owns its own relative links, both on GitHub and here.
+        # Print uses section.path even when a web edition is available.
         self.site_paths = {
             section["id"]: self.local_path(section.get("site_path", section["path"]))
             for section in self.sections
@@ -197,14 +197,14 @@ class Publication:
 
     def _validate_inputs(self):
         for mode in ("pdf", "site"):
-            for source, section in self.by_path.items():
+            for section in self.sections:
                 draft = self.section_source(section["id"], mode)
                 self.input_files.add(draft)
                 for node in walk(self.document(draft).ast):
                     if node.get("t") not in ("Link", "Image"):
                         continue
                     target = node["c"][2][0]
-                    resolved = self._local_target(target, source, mode)
+                    resolved = self._local_target(target, draft, mode)
                     if node["t"] == "Image":
                         if resolved is None:
                             raise BuildError("Publication figures must be local canonical assets for offline reading.")
@@ -228,8 +228,8 @@ class Publication:
 
     def section_ast(self, section_id: str, included: set[str], mode: str, *, typst_dir: Path | None = None) -> dict:
         section = self.by_id[section_id]
-        source = self.local_path(section["path"])
-        ast = copy.deepcopy(self.document(self.section_source(section_id, mode)).ast)
+        source = self.section_source(section_id, mode)
+        ast = copy.deepcopy(self.document(source).ast)
         first_heading = True
         for node in walk(ast):
             if node.get("t") == "Header":
@@ -250,6 +250,8 @@ class Publication:
                     target = "assets/figures/" + path.relative_to(self.root).as_posix()
                 else:
                     target = Path(os.path.relpath(path, typst_dir)).as_posix()
+            elif mode == "site" and path in self.images and not fragment:
+                target = "assets/figures/" + path.relative_to(self.root).as_posix()
             elif path in self.by_path and self.by_path[path]["id"] in included:
                 destination_id = self.by_path[path]["id"]
                 destination_source = self.section_source(destination_id, mode)
@@ -283,6 +285,12 @@ class Publication:
             shutil.rmtree(target)
         stage.rename(target)
 
+    def render_html(self, ast: dict) -> str:
+        # Pandoc restarts highlighted code IDs at cb1 on each invocation.
+        # Plain code blocks keep all fragments safe to join into a single page.
+        return command([self.pandoc, "--from", "json", "--to", "html5", "--mathml",
+                        "--wrap=none", "--syntax-highlighting=none"], stdin=json.dumps(ast))
+
     def build_site(self) -> Path:
         build = self.root / "build"
         build.mkdir(exist_ok=True)
@@ -306,7 +314,7 @@ class Publication:
                         ast["blocks"].remove(first)
                     else:
                         first["c"][1][0] = section["id"] + "--title"
-                body = command([self.pandoc, "--from", "json", "--to", "html5", "--mathml", "--wrap=none"], stdin=json.dumps(ast))
+                body = self.render_html(ast)
                 body = re.sub(r"(<table(?:\s[^>]*)?>.*?</table>)", r'<div class="table-scroll" tabindex="0">\1</div>', body, flags=re.S)
                 ident, title = html.escape(section["id"]), html.escape(section["title"])
                 if section.get("optional"):
@@ -326,7 +334,7 @@ class Publication:
                         raise BuildError("PDF manifest exists but a PDF is missing; rebuild --format all.")
                     shutil.copyfile(pdf, stage / "downloads" / pdf.name)
                     download_links.append(f'<a class="download-link" href="downloads/{pdf.name}">{label}</a>')
-            navigation = "<ul>" + "".join(f'<li><a href="#{html.escape(s["id"])}">{html.escape(s["title"])}</a></li>' for s in self.site_sections) + "</ul>"
+            navigation = "<ul>" + "".join(f'<li><a href="#{html.escape(s["id"])}">{html.escape(s.get("nav_title", s["title"]))}</a></li>' for s in self.site_sections) + "</ul>"
             repository = self.config["source_base_url"].split("/blob/", 1)[0]
             substitutions = {key: html.escape(self.config[key]) for key in ("title", "subtitle", "description", "kicker")}
             substitutions.update(body="\n".join(rendered), navigation=navigation, downloads="".join(download_links), repository_url=html.escape(repository))

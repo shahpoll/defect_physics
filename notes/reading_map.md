@@ -1,6 +1,6 @@
 # Reading map and checkpoints
 
-This is a proposed learning sequence, not a completed-reading checklist. Start with [the main notes](../Rudimentary_Notes_Gali_n_Maze.md) and keep [questions](questions.md) open alongside them. All paper page numbers below use the 8-page [arXiv v2 PDF](https://arxiv.org/pdf/1310.2137v2), not the published article's pagination.
+The sequence follows the paper from the atomic geometry to the measured signals. Start with [the main notes](../Rudimentary_Notes_Gali_n_Maze.md) and keep [questions](questions.md) open alongside them. All paper page numbers below use the 8-page [arXiv v2 PDF](https://arxiv.org/pdf/1310.2137v2), not the published article's pagination.
 
 | Pass | Read | What I want to produce | A useful checkpoint |
 |---|---|---|---|
@@ -11,22 +11,13 @@ This is a proposed learning sequence, not a completed-reading checklist. Start w
 | 5. Bright and dark negative states | Sec. III C, pp. 4-6; Fig. 5, p. 5 | A term diagram marked direct / proposed / symmetry argument | I can derive the parity rule and say why not all strain breaks inversion. |
 | 6. Neutral assignment and hyperfine | Sec. III D + Table I, p. 6; continuation p. 7 | An evidence comparison with the indirect neutral inference and silicon mismatch visible | I can identify what the determinant method cannot calculate and what the table cannot causally isolate. |
 | 7. Later context | [Selective follow-up](../reports/literature_followup.md) | A comparison of the 2013 model with specific subsequent measurements/theory | I do not present a 2013 limitation as an untouched problem today. |
-| 8. Discussion | [Supervisor brief](../reports/supervisor_brief.md) + run reports | Explainable figures, source locators, and the next decision | Another person can see the assumptions, reproduce the small runs, and correct my reasoning. |
+| 8. Discussion | [Questions](questions.md) and the exercise reports | Explainable figures, source locators, and the next decision | Another person can see the assumptions, reproduce the small runs, and correct my reasoning. |
 
-## The first calculation ladder
+## Worked examples
 
-1. [Charge-state reconstruction](../reports/charge_states.md): mathematical illustration using paper transition levels; no DFT and no absolute formation-energy reproduction.
-2. [Parity mixing](../reports/parity_mixing.md): deliberately reduced Hamiltonian; test the zero-coupling limit and state what microscopic parameters are absent.
-3. [Hyperfine comparison](../reports/hyperfine.md): arithmetic on Table I, retaining isotope/source labels and the mismatch.
-4. Optional next stage: verify the exact QE installation, then benchmark bulk diamond before deciding a defect-cell size and runtime budget. A QE/PBE pilot would not reproduce the paper's full VASP/HSE06 workflow.
+1. The [six-bond construction](../examples/six-bonds/README.md) derives the symmetry labels from the geometry and checks the count using all twelve operations of the group.
+2. The [charge-state exercise](../reports/charge_states.md) reconstructs the lower envelope using the reported crossings.
+3. [Parity mixing](../reports/parity_mixing.md) tests the weak-coupling limit of a two-state model.
+4. The [hyperfine exercise](../reports/hyperfine.md) compares the errors in the three principal values with the errors in their span.
 
-## How I will keep the notes honest
-
-- Attach a page/section/figure/table locator to paper-derived claims.
-- Keep the paper's direct calculation, its experimental comparison, its proposed mechanism, and my explanatory derivation distinguishable.
-- Update an earlier misunderstanding explicitly when discussion resolves it; do not pretend it was always understood.
-- Record unsuccessful or inconclusive calculations alongside successful ones.
-- Use a parameter taken from a paper as a sourced input, not a prediction of the model that imports it.
-- Before using “open problem,” check newer primary sources and state the scope of that check.
-
-The [source register](../references/sources.md) fixes versions and access dates. The glossary is a working aid, not an authoritative replacement for the original definitions.
+The [source register](../references/sources.md) lists the versions and page numbers used throughout the notebook.

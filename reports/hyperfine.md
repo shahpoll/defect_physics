@@ -1,27 +1,33 @@
-# Exercise 3: what does the hyperfine table actually support?
+# Exercise 3. Hyperfine couplings in neutral SiV⁰
 
-**Status:** calculated and checked. This is a reanalysis of published principal constants, not a new calculation of electron spin density or an EPR spectrum simulation.
+This exercise reanalyzes the published principal values in Table I for neutral SiV⁰. It uses the reported constants directly and requires no new spin-density or EPR calculation.
 
 ## My question
 
 What does “agreement with the hyperfine measurement” look like when I separate the isotropic and anisotropic contributions? Does the newer theoretical column improve every isotope?
 
-Source: Gali and Maze, Sec. II, Eqs. (1)-(2), PDF p. 2; Sec. III D and Table I, PDF p. 6 ([arXiv v2](https://arxiv.org/pdf/1310.2137v2)). Table I attributes its experimental and older LDA values to the paper's Refs. 15 and 35 respectively. We transcribe those reported numbers; we do not independently remeasure or recompute them.
+Source: Gali and Maze, Sec. II, Eqs. (1)-(2), PDF p. 2; Sec. III D and Table I, PDF p. 6 ([arXiv v2](https://arxiv.org/pdf/1310.2137v2)). Table I attributes its experimental and older LDA values to the paper's Refs. 15 and 35 respectively. The exercise uses the published numbers directly.
 
 ## Assumptions and calculation
 
 Use an axial, real symmetric tensor with a unit vector u along its parallel principal axis:
 
-\[
-A=A_\perp\mathbf1+(A_\parallel-A_\perp)uu^T,
-\quad A_{\mathrm{iso}}=\frac{\operatorname{tr}A}{3}
-=\frac{A_\parallel+2A_\perp}{3},
-\quad T=A-A_{\mathrm{iso}}\mathbf1.
-\]
+$$
+A=A_\perp\mathbf1+(A_\parallel-A_\perp)uu^T.
+$$
 
-A and T have units MHz. The trace of T must be zero. For our illustrative Cartesian matrices, choose z along the defect [111] axis, use the table's polar angle theta, and set azimuth phi=0. That azimuth is a coordinate choice: Table I does not supply a unique three-dimensional orientation for every tensor. The principal values and isotropic scalar do not depend on this choice.
+$$
+A_{\mathrm{iso}}=\frac{\operatorname{tr}A}{3}
+=\frac{A_\parallel+2A_\perp}{3}.
+$$
 
-The source calls the two theoretical columns LDA-nocp and HSE06-cp. We retain their tabulated signs without adding a claim about what a measurement independently establishes about signs. The silicon rows are labeled **29Si**, following Table I and the discussion; the main notes preserve the apparent 28Si wording discrepancy elsewhere in the manuscript.
+$$
+T=A-A_{\mathrm{iso}}\mathbf1.
+$$
+
+A and T are in MHz. The trace of T must vanish. The illustrative matrices use [111] as the z axis, the polar angles from Table I (including 35.3° for the experimental ¹³C row) and an assumed azimuth of zero. A comparison of principal values cannot verify the crystallographic orientation of the measured tensor.
+
+The calculation retains the signs and labels of the two theoretical columns, LDA-nocp and HSE06-cp. The introduction and methods of [arXiv v2](https://arxiv.org/pdf/1310.2137v2) name ²⁸Si. The corresponding passages in the [published article](https://doi.org/10.1103/PhysRevB.88.235205) use ²⁹Si, consistent with Table I.
 
 ## Result
 
@@ -42,24 +48,26 @@ The experimental 13C principal-value span is **36.0 MHz**, versus **2.6 MHz** fo
 
 For a compact numerical comparison, take the mean absolute principal-value error, counting the repeated perpendicular eigenvalue twice:
 
-\[
+$$
 \mathrm{MAE}=\frac{|\delta A_\parallel|+2|\delta A_\perp|}{3}.
-\]
+$$
 
 | Isotope | LDA-nocp MAE (MHz) | HSE06-cp MAE (MHz) |
 |---|---:|---:|
 | 13C | 17.2000 | 2.0667 |
 | 29Si | 2.6333 | 17.3000 |
 
-For carbon, the HSE column has signed errors +1.8 and -2.2 MHz in the parallel/perpendicular components. For silicon, its corresponding errors are +15.7 and +18.1 MHz. The stronger carbon agreement does not carry over to silicon.
+HSE06-cp gives signed errors of +1.8 and −2.2 MHz for carbon and +15.7 and +18.1 MHz for silicon, in parallel and perpendicular order.
+
+The carbon principal-value span is 36.0 MHz in experiment, 39.0 MHz for LDA-nocp and 40.0 MHz for HSE06-cp. Its error increases from 3.0 to 4.0 MHz even as the mean absolute error of the three principal values falls.
 
 The reconstructed tensors recover the expected principal eigenvalues, their isotropic averages, and zero anisotropic traces to floating-point precision. An independent coordinate rotation preserves principal values, isotropic parts, and anisotropic norms. Maximum checked invariant discrepancies are below 3e-14 MHz.
 
 ## What I understand now
 
-Hyperfine comparison can support an electronic-structure assignment while also exposing a quantitative mismatch. It is more useful to display the disagreement than summarize the entire table as “good agreement.”
+The mean absolute error measures how closely the individual values match experiment. The span measures anisotropy. They answer different questions about the same tensor.
 
-The source emphasizes core polarization, but the theoretical comparison also changes functional and supercell size. This table alone cannot determine how much of either improvement or deterioration is caused specifically by core polarization. It also supplies no error bars for a statistical significance claim.
+The Table I caption attributes 26% of the HSE06 carbon Fermi-contact term to core spin polarization. That fraction refers to the contact term itself. Functional and supercell size also change between columns, so the table cannot isolate how much core polarization improves agreement. Table I gives no uncertainty estimates for this comparison.
 
 ## Remaining question
 

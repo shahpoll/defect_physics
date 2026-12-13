@@ -33,15 +33,16 @@ DC - direct calculation, not experimental proof. IS - indirect support. PR - pro
   - eg combinations: C dangling-bond character; other symmetry channels can include Si.
   - A Si-related defect orbital need not be concentrated on Si.
   - [Sec. III A, p. 3; Figs. 2-3, pp. 3-4.]
+  - The [six-bond construction](../../examples/six-bonds/README.md) groups the orbitals by symmetry before any electrons are added. The charge state determines how many electrons occupy them.
 
 ## 3. Electron counting
 
 - Neutral reduced basis: 6 dangling-bond electrons + 4 from Si = 10 electrons.
 - Low-energy occupation:
 
-\[
+$$
 a_{1g}^{2}a_{2u}^{2}e_u^{4}e_g^{2}.
-\]
+$$
 
 - Exponent = electron count, not number of orbital functions.
 - An e level: 2 spatial functions × 2 spins → capacity 4 electrons.
@@ -146,32 +147,23 @@ a_{1g}^{2}a_{2u}^{2}e_u^{4}e_g^{2}.
   - Opposite parity: necessary, not sufficient.
   - Full representation, polarization, spin, matrix element still matter.
   - Higher-order, phonon-assisted, and symmetry-breaking processes need separate treatment.
-- PR: weak NIR feature ↔ possible distorted shelving-state transition.
-  - **Missing input:** measured matrix element / calculated lifetime for this assignment.
-  - [Sec. III C, p. 6.]
+- In 2013 Gali and Maze proposed a weak near-infrared transition involving a distorted SiV⁻ shelving state (Sec. III C, p. 6).
+  - [Neu et al. (2012), Secs. VI-VIII](https://arxiv.org/pdf/1204.4994) traced the 822.7 nm line and the main optical line to the same emitter. Photon correlations ruled out transitions into or out of the long-lived shelving level in the emitters they studied.
 - Distortion caveat:
   - Homogeneous strain r → F r preserves r/−r pairing about the transformed center; F = deformation matrix.
   - Rotational symmetry can decrease while inversion survives.
   - Parity mixing requires inversion breaking; not every strain field qualifies.
   - Toy model tests this condition; **missing microscopic input** for a real SiV strain coefficient.
-  - [Parity calculation](reports/parity_mixing.md).
+  - [Parity calculation](../../reports/parity_mixing.md).
 
-## 9. Neutral SiV: indirect optical assignment
+## 9. How the 946 nm assignment changed for neutral SiV⁰
 
-- DC: 3A2g ground state; calculated hyperfine pattern supports KUL1 comparison.
-- IS: proposed 3A1u → 3A2g assignment for the 1.31 eV line.
-  - **Paper limit:** relevant 3A1u state not directly representable by the single-determinant constrained-DFT treatment.
-  - Accessible 3Eu excitation: ≈1.63 eV, well above 1.31 eV.
-  - Exclusion of that alternative + experimental polarization reasoning → support for 3A1u.
-  - Conditional on candidate-state picture and experimental interpretation.
-  - Not a direct reproduction of the neutral 1.31 eV ZPL.
-  - [Sec. III D, p. 6.]
-- **Question:** which calculation directly tests the missing state, beyond excluding an alternative?
-- PR: neutral metastable state near 1.27 eV; symmetry breaking and charge conversion.
-  - Mechanisms to investigate; no complete predictive kinetic model.
-  - [Sec. III D, pp. 6-7.]
+- [Optical and EPR measurements](https://doi.org/10.1103/PhysRevB.84.245208) linked the 946 nm line to neutral SiV⁰. Its ³A₂g ground state and calculated hyperfine pattern support the KUL1 comparison.
+- [Gali and Maze (2013), Sec. III D](https://arxiv.org/pdf/1310.2137v2#page=6) indirectly favored a ³A₁ᵤ upper state. Their single-determinant treatment could not represent it. The ³Eᵤ excitation they could calculate came out at 1.63 eV, well above the measured 1.31 eV.
+- [Green et al. (2019)](https://doi.org/10.1103/PhysRevB.99.161112) used stress spectroscopy to identify the bright upper level as ³Eᵤ and a dark ³A₂ᵤ partner about 6.8 meV below it. One calculated excitation cannot exclude a lower level of the same symmetry when vibrations couple to electronic motion.
+- The 2013 paper also proposed a metastable state near 1.27 eV. [The isotope shift and stress response of the 976 nm feature](https://arxiv.org/pdf/1804.09141#page=4) support a vibrational origin for that feature.
 
-## 10. Hyperfine: agreement and mismatch
+## 10. Hyperfine coupling in neutral SiV⁰
 
 - Hyperfine tensor: coupling of electronic and nuclear spins.
   - Isotropic part = trace/3; anisotropic part = traceless remainder.
@@ -182,24 +174,20 @@ a_{1g}^{2}a_{2u}^{2}e_u^{4}e_g^{2}.
   - 13C: experiment 66.2/30.2; LDA-nocp 51/12; HSE06-cp 68/28 → newer column closer.
   - 29Si: experiment 76.3/78.9; LDA-nocp 78/82; HSE06-cp 92/97 → newer column worse.
   - No uniform improvement.
-- Isotope discrepancy:
-  - Introduction/methods: 28Si; Table I/discussion: 29Si.
-  - Likely label typo: 28Si has I = 0; no ordinary spin hyperfine splitting of this kind. 29Si has I = 1/2.
-  - [NIST spin column](https://physics.nist.gov/PhysRefData/Handbook/Tables/silicontable1_a.htm).
-  - Retain discrepancy; no silent source correction.
-  - [Sec. I, p. 1; Sec. II, p. 2; Sec. III D and Table I, p. 6.]
+- The introduction and methods of [arXiv v2](https://arxiv.org/pdf/1310.2137v2) name ²⁸Si. The corresponding passages in the [published article](https://doi.org/10.1103/PhysRevB.88.235205) use ²⁹Si, consistent with Table I.
+  - [NIST](https://physics.nist.gov/PhysRefData/Handbook/Tables/silicontable1_a.htm) lists nuclear spin zero for ²⁸Si and one half for ²⁹Si. Only ²⁹Si can produce this spin hyperfine splitting.
 - Core polarization emphasized for C; comparison also changes functional and supercell size.
   - **Missing matched comparison:** same settings, core contribution on/off.
   - Table does not isolate core polarization as sole cause.
-- [Our hyperfine comparison](reports/hyperfine.md): table analysis, no new hyperfine DFT.
+- [Our hyperfine comparison](../../reports/hyperfine.md): table analysis, no new hyperfine DFT.
 
 ## 11. Method settings and limits
 
-- Paper settings below; not a ready-made Mac/QE input. [Sec. II, pp. 2-3.]
+- The settings below describe the calculations in the paper. [Sec. II, pp. 2-3.]
 
 | Method ingredient | What the paper uses | What I should remember |
 |---|---|---|
-| Code and core treatment | VASP 5.3.2, PAW; projectors supplied with version 5.2 | This is distinct from choosing a QE pseudopotential. |
+| Code and core treatment | VASP 5.3.2 for general calculations, PAW with projectors supplied with version 5.2 | The published methods specify VASP 5.3.3 for hyperfine calculations. |
 | Main functional | HSE06, 25% mixing, screening 0.2 Å−1 | PBE is also used in establishing bulk settings; it is a different approximation. |
 | Defect-cell sampling | The paper's “512-atom supercell” scale, Γ only | Treat this as the nominal host-supercell scale, not a claim that every defect configuration literally has 512 nuclei after removal/insertion. |
 | Bulk primitive-cell sampling | 8 × 8 × 8; PBE total-energy check at 12 × 12 × 12 | The bulk check is separate from defect Γ sampling and is not a convergence proof for every defect observable. |
@@ -209,7 +197,7 @@ a_{1g}^{2}a_{2u}^{2}e_u^{4}e_g^{2}.
 | Charged cells | Potential alignment and Lany-Zunger charge-correction scheme, paper Ref. 33 | Keep the correction convention with the total energies and reference. |
 | Excitations | Constrained DFT | Check whether the desired term can be represented by the chosen determinant. |
 
-- Future QE work needs compatible pseudopotentials and observable-specific convergence checks.
+- A change of code requires compatible pseudopotentials and fresh convergence checks for each observable.
 - **Paper limit:** static distortions allowed; dynamic vibration-electronic coupling absent.
   - Lower-symmetry relaxed geometry does not establish full dynamic Jahn-Teller behavior or optical fine structure.
   - [Sec. III C, pp. 4-5.]
@@ -224,16 +212,10 @@ a_{1g}^{2}a_{2u}^{2}e_u^{4}e_g^{2}.
   - Large cell → reduced, not proven absent, finite-size error.
   - QE/PBE → different model from HSE06/VASP, not exact reproduction.
 
-## 12. What to use for discussion
+## 12. Worked examples
 
-- Three small calculations; reports retain executed-run evidence, checks, limits:
-  1. [Charge states](reports/charge_states.md): reconstruct crossing lines from published transition levels.
-  2. [Parity mixing](reports/parity_mixing.md): deliberately simplified Hamiltonian.
-  3. [Hyperfine](reports/hyperfine.md): quantify Table I agreement/mismatch.
-- **To learn:** underlying derivations; executed scripts do not establish mastery.
-- Discussion chain: question → assumptions → calculation/paper evidence → result → limits → next question.
-  - Traceable disagreement is useful.
-  - Illustrative model ≠ new physics; plot quality cannot supply a missing physical ingredient.
-- Next reading: [glossary](notes/glossary.md), [question log](notes/questions.md).
-- Meeting entry: [supervisor brief](reports/supervisor_brief.md).
-- Status: present understanding, open to correction.
+- The [six-bond derivation](../../examples/six-bonds/README.md) recovers the orbital labels in Fig. 2.
+- The [charge-state exercise](../../reports/charge_states.md) reconstructs the reported crossings.
+- [Parity mixing](../../reports/parity_mixing.md) explores a two-state model.
+- [Hyperfine coupling in neutral SiV⁰](../../reports/hyperfine.md) compares both theoretical columns with experiment.
+- The [question log](../../notes/questions.md) collects unresolved issues and checks against other papers.

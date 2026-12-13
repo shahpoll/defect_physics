@@ -1,6 +1,6 @@
-# Glossary I can keep expanding
+# Working glossary
 
-Working definitions, written to support the [main reading notes](../Rudimentary_Notes_Gali_n_Maze.md). “I can say the words” and “I can derive/use the idea” are different checkpoints. Paper-specific locators use the 8-page [arXiv v2 PDF](https://arxiv.org/pdf/1310.2137v2).
+These definitions accompany the [reading notes](../Rudimentary_Notes_Gali_n_Maze.md). Page numbers refer to the [arXiv v2 manuscript](https://arxiv.org/pdf/1310.2137v2).
 
 | Term | My working meaning | Check I should be able to do |
 |---|---|---|

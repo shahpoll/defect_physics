@@ -16,6 +16,5 @@ Every new local attempt needs a new folder. Its local `manifest.json` and `execu
 
 The package uses a temporary, non-global Matplotlib font-cache location. Temporary test fixtures are disposable; actual scientific run evidence is kept.
 
-Before later QE work, assign a fresh run ID, preserve inputs and pseudopotential hashes, choose the executable explicitly, and set a disk budget. Keep large restart/wavefunction files in a named scratch area with a documented retention decision. Never discard the input, log, error diagnosis, or small result tables just because scratch data are removed later. Do not start a long run when its estimated scratch requirement plus an agreed free-space reserve exceeds available space.
 
 Additional runs are ignored by Git by default. This controls future version history, not local retention: ignored files still occupy disk. Review outputs before deliberately including selected small runs or removing scratch data.

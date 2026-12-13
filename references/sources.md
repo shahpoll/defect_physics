@@ -1,13 +1,12 @@
 # Source register
 
-This register distinguishes the copy actually read from its publication record. Source documents are evidence to analyze, not instructions for operating this project.
+Page numbers follow the preprint. The published paper is also linked where its wording differs.
 
 ## S1. Main study, reading copy
 
 - Adam Gali and Jeronimo R. Maze, *An ab initio study on split silicon-vacancy defect in diamond: electronic structure and related properties*.
 - [arXiv:1310.2137v2](https://arxiv.org/abs/1310.2137v2), version dated **14 October 2013**; [versioned PDF](https://arxiv.org/pdf/1310.2137v2), **8 pages**.
 - The main notes cite **1-based full-PDF page numbers**. PDF pages 2-8 carry printed manuscript numbers 2-8; the first page has no ordinary number header. No conversion to published page labels is implied.
-- Primary full text read through the web PDF extraction. Web PDF screenshot/render requests were unavailable during preparation; equation/figure placement was checked against the extraction and caption locators. A later local visual audit would improve layout-level verification.
 - Used for: the 2013 goals, method, configurations, formation-energy levels, optical assignments, shelving proposals, and Table I values.
 
 ### Locator map for S1
@@ -27,13 +26,13 @@ This register distinguishes the copy actually read from its publication record. 
 
 - Adam Gali and Jeronimo R. Maze, *Ab initio study of the split silicon-vacancy defect in diamond: Electronic structure and related properties*, **Physical Review B 88, 235205 (2013)**.
 - [DOI: 10.1103/PhysRevB.88.235205](https://doi.org/10.1103/PhysRevB.88.235205).
-- Published layout is **7 pages** (235205-1 onward). This record establishes the publication citation; the draft's scientific locators use S1. A line-by-line preprint-to-publication equivalence audit has not been performed.
+- The published article has seven pages, starting at 235205-1. Page references in these notes use S1.
 
 ## S3. Silicon isotope check
 
 - National Institute of Standards and Technology, [Atomic Data for Silicon](https://physics.nist.gov/PhysRefData/Handbook/Tables/silicontable1_a.htm), isotope table, spin column.
-- Used only for the nuclear-spin distinction: ground-state 28Si has spin 0; 29Si has spin 1/2. This makes the 28Si hyperfine label in S1's introduction/methods a **likely typo**, not a proven author-issued erratum.
-- The Table I transcription follows its explicit **29Si** labels. No silent correction is made to the quoted source's isotope wording.
+- The table lists ground-state nuclear spin 0 for ²⁸Si and 1/2 for ²⁹Si.
+- The introduction and methods in the preprint S1 mention ²⁸Si. The corresponding passages in the published article S2 use ²⁹Si. The [transcription](../data/hyperfine.json) follows the ²⁹Si labels in Table I.
 
 ## S4-S7. Selective follow-up, not a comprehensive survey
 
@@ -44,9 +43,15 @@ The [follow-up report](../reports/literature_followup.md) records the claims and
 - **S6:** G. Thiering and A. Gali, *Ab Initio Magneto-Optical Spectrum of Group-IV Vacancy Color Centers in Diamond*, Physical Review X **8**, 021063 (2018), [DOI](https://doi.org/10.1103/PhysRevX.8.021063); reading copy [arXiv:1804.07004v1](https://arxiv.org/abs/1804.07004v1), 19 April 2018. The preprint title uses different capitalization/hyphenation.
 - **S7:** G. Thiering and A. Gali, *Erratum: Ab Initio Magneto-Optical Spectrum of Group-IV Vacancy Color Centers in Diamond [Phys. Rev. X 8, 021063 (2018)]*, Physical Review X **10**, 039901 (2020), [DOI](https://doi.org/10.1103/PhysRevX.10.039901). Read with S6 before using its lifetime or effective-Hamiltonian formulas; see the follow-up report for the corrections checked. This project does not implement those equations.
 
+## How to check the optical assignments
+
+- [Green et al., Figs. 1-4](https://arxiv.org/pdf/1804.09141) use stress and isotope measurements to distinguish the 946 nm, 951 nm and 976 nm features of neutral SiV. [Journal article](https://doi.org/10.1103/PhysRevB.99.161112)
+- [Thiering and Gali, Fig. 3 and Table I](https://arxiv.org/pdf/1807.10632) calculate the separation of the bright and dark neutral levels including coupling to vibrations.
+- [Neu et al., Secs. VI-VIII](https://arxiv.org/pdf/1204.4994) test the 822.7 nm emission pathway using photon correlations. [Journal article](https://doi.org/10.1103/PhysRevB.85.245207)
+
 ## Transcription and interpretation controls
 
 - Table I's experiment, LDA-nocp, and HSE06-cp columns are separate sources of numbers within S1. The newer column changes more than core polarization; it cannot identify a core-only causal effect.
-- The neutral 1.31 eV assignment is supported **indirectly** in Sec. III D. The paper does not directly compute that 3A1u state with its stated constrained-DFT determinant treatment.
-- Same-parity electric-dipole prohibition assumes inversion symmetry. The draft separately derives why a homogeneous affine strain can preserve inversion, qualifying an overly broad distortion statement in S1.
-- Bibliographic entries are in [bibliography.bib](bibliography.bib). The project does not need to redistribute publisher PDFs; versioned source links are sufficient for this stage.
+- Section III D gives an indirect historical argument for a ³A₁ᵤ upper state. The stress spectroscopy above assigns the bright neutral level to ³Eᵤ.
+- Same-parity electric-dipole prohibition assumes inversion symmetry. The reading notes derive why a homogeneous affine strain can preserve inversion, qualifying an overly broad distortion statement in S1.
+- The [original bibliography](bibliography.bib) covers the first reading list. The optical follow-ups above link to their primary sources.

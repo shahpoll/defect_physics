@@ -1,12 +1,12 @@
 # Exercise 2: how can a same-spin state be dark?
 
-**Status:** calculated and checked. The parity test is a necessary-condition check. The mixing sweep is an explicitly chosen **dimensionless teaching model**, not a fitted SiV Hamiltonian.
+The parity test checks a necessary condition for an electric-dipole transition. The mixing sweep uses a **dimensionless teaching model**.
 
 ## My question
 
 If two states have the same spin, why might the optical transition between them vanish? What would an inversion-breaking coupling change?
 
-The motivation is the inversion-parity argument for shelving states in Gali and Maze, Sec. III C / Fig. 5, PDF pp. 5-6 ([arXiv v2](https://arxiv.org/pdf/1310.2137v2)). The following two-state Hamiltonian is our illustration, not a Hamiltonian or parameter extraction from that paper.
+The motivation is the inversion-parity argument for shelving states in Gali and Maze, Sec. III C / Fig. 5, PDF pp. 5-6 ([arXiv v2](https://arxiv.org/pdf/1310.2137v2)). The two-state Hamiltonian below illustrates the selection rule with dimensionless parameters.
 
 ## Assumptions
 
@@ -23,10 +23,10 @@ For the initial parity test, states are exact eigenstates of inversion: g is eve
 
 For the mixing model, hold the even ground state fixed and consider two excited basis states: an even dark state D and an odd bright state B. Choose a zero bare ground-to-D dipole and a unit bare ground-to-B dipole. Let the unperturbed separation be Delta > 0, with an inversion-odd real coupling V:
 
-\[
+$$
 \frac{H}{\Delta}=\begin{pmatrix}0&\lambda\\\lambda&1\end{pmatrix},
 \qquad \lambda=V/\Delta.
-\]
+$$
 
 The energy zero is at the unperturbed dark excited state; the physical ground-state energy is not part of this matrix. A negative lower eigenvalue relative to that zero is not a negative physical optical excitation energy. Coupling strengths, energy scale, and normalization are teaching choices, with no map to a measured field or strain.
 
@@ -34,18 +34,18 @@ The energy zero is at the unperturbed dark excited state; the physical ground-st
 
 Diagonalize the real symmetric matrix at 401 points from lambda=-0.5 to +0.5. Its energies are
 
-\[
+$$
 \epsilon_\pm=\frac{1\pm\sqrt{1+4\lambda^2}}{2}.
-\]
+$$
 
 The lower eigenstate's squared bright coefficient is the normalized borrowed dipole strength:
 
-\[
+$$
 I_{\mathrm{borrowed}}=\frac12\left(1-\frac{1}{\sqrt{1+4\lambda^2}}\right)
 \simeq\lambda^2\quad (|\lambda|\ll1).
-\]
+$$
 
-Here I is a normalized squared dipole matrix element under our fixed-ground assumption. It omits transition-frequency and population factors, so it is not a complete oscillator strength, emission intensity, radiative rate, or lifetime.
+Here I is a normalized squared dipole matrix element for the fixed ground state. It omits transition-frequency and population factors, so it is not a complete oscillator strength, emission intensity, radiative rate, or lifetime.
 
 ## Result
 

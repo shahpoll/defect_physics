@@ -19,7 +19,7 @@ class PublicationTests(unittest.TestCase):
         cls.publication = builder.Publication()
 
     def test_real_sources_parse_as_math_and_tables(self):
-        for section_id in ("study-notes", "charge-states", "parity-mixing", "hyperfine"):
+        for section_id in ("six-bonds", "study-notes", "charge-states", "parity-mixing", "hyperfine"):
             path = ROOT / self.publication.by_id[section_id]["path"]
             nodes = list(builder.walk(self.publication.document(path).ast))
             self.assertTrue(any(n.get("t") == "Math" for n in nodes), section_id)
@@ -28,8 +28,10 @@ class PublicationTests(unittest.TestCase):
         math = [n["c"][1] for n in builder.walk(parity_ast) if n.get("t") == "Math"]
         self.assertTrue(any("pmatrix" in equation for equation in math))
 
-    def test_figures_resolve_to_three_canonical_run_assets(self):
-        images = self.publication.images
+    def test_figures_resolve_to_the_diagram_and_three_reference_assets(self):
+        diagram = ROOT / "examples/six-bonds/combinations.png"
+        self.assertIn(diagram, self.publication.images)
+        images = self.publication.images - {diagram}
         self.assertEqual(len(images), 3)
         self.assertTrue(all(path.is_relative_to(ROOT / "runs/first_study") for path in images))
         self.assertTrue(all(path.suffix == ".png" for path in images))
@@ -46,9 +48,11 @@ class PublicationTests(unittest.TestCase):
                     return Counter(json.dumps(n, sort_keys=True, ensure_ascii=False).replace("\u2013", "-").replace("\u2014", "-")
                                    for n in builder.walk(ast) if n.get("t") == kind)
                 self.assertFalse(elements(original) - elements(draft), (section["id"], kind))
-            def figures(ast):
-                return Counter(n["c"][2][0] for n in builder.walk(ast) if n.get("t") == "Image")
-            self.assertEqual(figures(original), figures(draft), section["id"])
+            def figures(ast, source):
+                return Counter(self.publication.local_path(n["c"][2][0], source)
+                               for n in builder.walk(ast) if n.get("t") == "Image")
+            self.assertEqual(figures(original, ROOT / section["path"]),
+                             figures(draft, self.publication.site_paths[section["id"]]), section["id"])
 
     def test_editing_html_draft_does_not_change_print_ast(self):
         publication = self.publication
@@ -77,11 +81,42 @@ class PublicationTests(unittest.TestCase):
             for node in builder.walk(ast):
                 if node.get("t") == "Link":
                     target = node["c"][2][0]
-                    self.assertTrue(target.startswith(("#", "https://", "http://", "mailto:")), target)
+                    if target.startswith("assets/figures/"):
+                        self.assertIn(ROOT / target.removeprefix("assets/figures/"), self.publication.images)
+                    else:
+                        self.assertTrue(target.startswith(("#", "https://", "http://", "mailto:")), target)
                 elif node.get("t") == "Image":
                     image_targets.append(node["c"][2][0])
-        self.assertEqual(len(set(image_targets)), 3)
-        self.assertTrue(all(t.startswith("assets/figures/runs/first_study/") for t in image_targets))
+        expected = {"assets/figures/" + path.relative_to(ROOT).as_posix()
+                    for path in self.publication.images}
+        self.assertCountEqual(image_targets, expected)
+
+    def test_derivation_links_equations_and_full_resolution_figure(self):
+        included = {s["id"] for s in self.publication.site_sections}
+        self.assertTrue({"starting-point", "six-bonds"} <= included)
+        for section in ("starting-point", "study-notes", "questions"):
+            ast = self.publication.section_ast(section, included, "site")
+            links = {n["c"][2][0] for n in builder.walk(ast) if n.get("t") == "Link"}
+            self.assertIn("#six-bonds", links, section)
+        ast = self.publication.section_ast("six-bonds", included, "site")
+        output = self.publication.render_html(ast)
+        diagram = "assets/figures/examples/six-bonds/combinations.png"
+        self.assertIn(f'href="{diagram}"', output)
+        self.assertIn(f'src="{diagram}"', output)
+        self.assertIn('<math display="block"', output)
+        self.assertNotIn('class="math display"', output)
+        self.assertIn("<table", output)
+        self.assertIn("<pre", output)
+
+    def test_reader_links_are_valid_in_the_markdown_source(self):
+        paths = {ROOT / "README.md", ROOT / "publication/web-notes/README.md"}
+        paths.update(self.publication.site_paths.values())
+        for path in sorted(paths):
+            for node in builder.walk(self.publication.document(path).ast):
+                if node.get("t") in ("Link", "Image"):
+                    target = node["c"][2][0]
+                    with self.subTest(source=path.relative_to(ROOT), target=target):
+                        self.publication._local_target(target, path)
 
     def test_archived_sections_remain_available_for_print_without_private_inputs(self):
         visible = {s["id"] for s in self.publication.site_sections}

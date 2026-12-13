@@ -27,10 +27,10 @@
 - Bare dipoles: ground → D = 0; ground → B = 1.
 - Δ > 0: unperturbed separation; V: real, inversion-odd coupling; λ = V/Δ, dimensionless.
 
-\[
+$$
 \frac{H}{\Delta}=\begin{pmatrix}0&\lambda\\\lambda&1\end{pmatrix},
 \qquad \lambda=V/\Delta.
-\]
+$$
 
 - Energy zero: unperturbed dark excited state; physical ground-state energy absent from matrix.
 - Negative lower eigenvalue relative to this zero ≠ negative physical optical excitation energy.
@@ -41,16 +41,16 @@
 - Sweep: 401 points, λ = −0.5 to +0.5.
 - Dimensionless eigenenergies:
 
-\[
+$$
 \epsilon_\pm=\frac{1\pm\sqrt{1+4\lambda^2}}{2}.
-\]
+$$
 
 - Lower eigenstate's squared bright coefficient:
 
-\[
+$$
 I_{\mathrm{borrowed}}=\frac12\left(1-\frac{1}{\sqrt{1+4\lambda^2}}\right)
 \simeq\lambda^2\quad (|\lambda|\ll1).
-\]
+$$
 
 - I: normalized squared dipole matrix element, fixed-ground assumption.
 - **Omitted factors:** transition frequency, populations → no complete oscillator strength, emission intensity, radiative rate, or lifetime.
@@ -67,7 +67,7 @@ I_{\mathrm{borrowed}}=\frac12\left(1-\frac{1}{\sqrt{1+4\lambda^2}}\right)
 | 0.001 | 9.999970e-7 | 0.9999970000 |
 | 0.0001 | 9.9999997e-9 | 0.9999999700 |
 
-![Dimensionless eigenenergies and borrowed dipole strength](../runs/first_study/parity_mixing/dimensionless_parity_mixing.png)
+![Dimensionless eigenenergies and borrowed dipole strength](../../runs/first_study/parity_mixing/dimensionless_parity_mixing.png)
 
 - Exact symmetry can suppress a matrix element without changing spin.
 - Inversion-odd perturbation → parity mixing → borrowed dipole amplitude in this model.
@@ -87,7 +87,7 @@ I_{\mathrm{borrowed}}=\frac12\left(1-\frac{1}{\sqrt{1+4\lambda^2}}\right)
 
 ## Files / rerun
 
-- Input + model choices: [parity_mixing.json](../data/parity_mixing.json).
-- Results: [parity table](../runs/first_study/parity_mixing/parity_necessary_condition.csv), [sweep](../runs/first_study/parity_mixing/dimensionless_mixing_sweep.csv), [weak limit](../runs/first_study/parity_mixing/weak_mixing_limit.csv), [checks](../runs/first_study/parity_mixing/metrics.json).
-- Input/code snapshots + result hashes: [public provenance](../references/public_provenance.md) ([JSON](../references/public_provenance.json)). Original execution records local and unchanged; public record omits machine paths and commands.
-- Commands: [README](../README.md#reproduce-the-calculations).
+- Input + model choices: [parity_mixing.json](../../data/parity_mixing.json).
+- Results: [parity table](../../runs/first_study/parity_mixing/parity_necessary_condition.csv), [sweep](../../runs/first_study/parity_mixing/dimensionless_mixing_sweep.csv), [weak limit](../../runs/first_study/parity_mixing/weak_mixing_limit.csv), [checks](../../runs/first_study/parity_mixing/metrics.json).
+- Input/code snapshots + result hashes: [public provenance](../../references/public_provenance.md) ([JSON](../../references/public_provenance.json)). Original execution records local and unchanged; public record omits machine paths and commands.
+- Commands: [README](../../README.md#reproduce-the-calculations).

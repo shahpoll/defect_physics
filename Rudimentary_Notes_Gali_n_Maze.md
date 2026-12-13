@@ -1,11 +1,8 @@
-# Rudimentary_Notes_Gali_n_Maze
-Core question: which electronic states of the silicon-vacancy defect explain the light and magnetic signals observed experimentally? 
+# Reading Gali and Maze on the silicon-vacancy center in diamond
 
-Working reading notes, draft. These are a draft to think with and discuss, not a record that I have mastered every step. I want the uncertainty to be visible and useful.
+Which electronic states explain the optical and magnetic signals of a silicon-vacancy defect? These notes follow [Gali and Maze (2013)](https://doi.org/10.1103/PhysRevB.88.235205). Page numbers refer to the [eight-page arXiv v2 manuscript](https://arxiv.org/pdf/1310.2137v2).
 
-The authors are **Adam Gali and Jeronimo R. Maze**. I am keeping the original filename. My reading copy is [arXiv:1310.2137v2](https://arxiv.org/pdf/1310.2137v2), dated 14 October 2013, **8 PDF pages**. The published article is [Physical Review B 88, 235205 (2013)](https://doi.org/10.1103/PhysRevB.88.235205), with a different, 7-page layout. Every page number below refers to the **1-based arXiv v2 PDF page**, unless explicitly stated otherwise.
-
-How I mark evidence: **Direct calculation** means a result of the paper's calculation; it does not mean experimental proof. **Indirect support** means an assignment follows by combining calculated and experimental information. **Proposal** means a mechanism suggested by the authors. **My understanding** means an explanatory derivation or interpretation to check. “Paper limitation” means a boundary of this particular study, not automatically an unsolved problem today. Later context is kept in [the follow-up note](reports/literature_followup.md).
+A **direct calculation** gives a quantity the authors computed. **Indirect support** combines their results with other evidence. A **proposal** is a mechanism suggested by the authors. The [follow-up notes](reports/literature_followup.md) compare these assignments with independent measurements and later calculations.
 
 ## 1. What question are they actually trying to answer?
 
@@ -23,13 +20,15 @@ My mental drawing is: take out two adjacent carbons, then put one silicon betwee
 
 The six carbon dangling bonds form a small basis for a defect-molecule picture. Symmetry tells me which combinations can mix with silicon orbitals. In the paper's model the eg combinations have carbon dangling-bond character, whereas other symmetry channels can mix with Si contributions. This helps explain why an orbital associated with a Si defect need not be concentrated on the Si atom. [Paper: Sec. III A, p. 3; Figs. 2-3, pp. 3-4.]
 
+The [six-bond construction](examples/six-bonds/README.md) groups the orbitals by symmetry before any electrons are added. The charge state determines how many electrons occupy them.
+
 ## 3. Electron counting before sophisticated calculations
 
 **My understanding of the paper's bookkeeping:** six dangling-bond electrons plus four supplied by Si give ten electrons in the neutral defect-molecule basis. The low-energy occupation is written
 
-\[
+$$
 a_{1g}^{2}a_{2u}^{2}e_u^{4}e_g^{2}.
-\]
+$$
 
 The exponents count electrons, not distinct orbital functions. An e level contains two spatial orbital functions; with two spin choices each, its capacity is four electrons. In the neutral ground configuration the two eg electrons favor a triplet arrangement. Adding electrons fills that same manifold. [Paper: Sec. III A, p. 3; Secs. III C-D, pp. 4-6.]
 
@@ -39,13 +38,13 @@ The exponents count electrons, not distinct orbital functions. An e level contai
 | SiV− | 11 | eu4 eg3 | S = 1/2 |
 | SiV2− | 12 | eu4 eg4 | S = 0, closed shell |
 
-These are **not the total electrons in the simulation supercell**. Most diamond electrons are outside this reduced description. Negative charge means an added electron; it is easy to reverse this when thinking in holes. A fully occupied e manifold can be described as having no holes, while eg3 has one hole. I should always say which picture I am using.
+These counts refer to the reduced orbital basis. Most electrons in the diamond supercell lie outside it. Each negative charge adds one electron. In the hole picture a filled e manifold has no holes, while an e manifold with three electrons has one hole.
 
-A small occupancy diagram is useful homework, but this counting alone does not calculate formation energies, prove thermodynamic stability, or tell me an optical wavelength.
+The occupancy diagram alone cannot predict formation energies, equilibrium populations or optical wavelengths.
 
 ## 4. The symbols are doing several different jobs
 
-I need to stop reading “doublet” as if it always means the same thing.
+The word “doublet” can describe spin multiplicity or orbital symmetry. The distinction matters when counting states.
 
 - Lowercase **eg** is a two-dimensional one-electron orbital representation. Its two components are orbital degeneracy.
 - A superscript in a term such as **2Eg** is **2S + 1**. Here 2 means S = 1/2, a spin doublet.
@@ -91,7 +90,7 @@ This is stronger evidence than “a gap orbital happened to have a similar eigen
 
 **Author interpretation:** similar charge distributions in the two electronic states help explain the small structural relaxation and weak vibrational sideband. The paper also offers a qualitative explanation for the difference in ground- and excited-state fine-structure splittings using differing Si orbital contributions. It does not calculate a complete spin-orbit/vibronic spectrum here. [Paper: Sec. III C, p. 5.]
 
-## 8. Shelving states and the power-and limit-of parity
+## 8. What parity tells us about shelving states
 
 I think of a shelving state as a place where population can pause outside the main bright optical cycle. “Dark” does not automatically mean a different spin multiplicity.
 
@@ -99,35 +98,37 @@ I think of a shelving state as a place where population can pause outside the ma
 
 **My derivation:** the electric-dipole operator is odd under inversion. In an integral ⟨f|r|i⟩, two even states with an odd operator make an odd integrand, whose integral vanishes in the symmetric system. Opposite parity is necessary here, but not sufficient for every transition: the full representation, polarization, spin, and matrix element still matter. Higher-order, phonon-assisted, and symmetry-breaking processes require separate treatment.
 
-The paper associates a weak NIR feature with a possible distorted shelving-state transition. I will label that a **proposed assignment**, not a measured matrix element or a calculated lifetime. [Paper: Sec. III C, p. 6.]
+Gali and Maze proposed that a distortion could allow a weak near-infrared transition involving a shelving state of SiV⁻ (Sec. III C, p. 6). The timing data constrain that proposal. [Neu et al. (2012), Secs. VI-VIII](https://arxiv.org/pdf/1204.4994) traced the 822.7 nm line and the main optical line to the same emitter. Their photon correlations ruled out a transition into or out of the long-lived shelving level in the emitters they studied.
 
 I also need to qualify its broad wording about distortion. A homogeneous strain transformation r → F r preserves the pairing of r and −r about the transformed center. Strain can lower rotational symmetry **while retaining inversion**. Parity mixing needs an inversion-breaking perturbation; not every strain field supplies one. A small parity-mixing model can illustrate this logical condition, but cannot predict a real SiV strain coefficient without microscopic input. See [the parity calculation report](reports/parity_mixing.md).
 
-## 9. Neutral SiV: the optical assignment is indirect
+## 9. How the 946 nm assignment changed for neutral SiV⁰
 
-**Direct calculation:** the neutral ground state is 3A2g, and the calculated hyperfine pattern supports comparison with KUL1. **Indirect optical support:** the experimentally suggested 3A1u state cannot be directly represented by the single-determinant constrained-DFT treatment used here. The authors instead calculate the accessible 3Eu excitation at about 1.63 eV, which is well above 1.31 eV, and use that exclusion together with experimental polarization reasoning to support 3A1u → 3A2g. [Paper: Sec. III D, p. 6.]
+The charge state and the symmetry of the emitting level are separate questions. [Optical and EPR measurements](https://doi.org/10.1103/PhysRevB.84.245208) linked the 946 nm line to neutral SiV⁰. The calculated ³A₂g ground state and hyperfine pattern support the comparison with KUL1.
 
-I must not write “they directly reproduced the neutral 1.31 eV ZPL.” The method's representability limit is part of the result. Their reasoning is meaningful, but conditional on the relevant candidate-state picture and the experimental interpretation. This is a good supervisor question: what calculation would directly test the missing state rather than only eliminate an alternative?
+[Gali and Maze (2013), Sec. III D](https://arxiv.org/pdf/1310.2137v2#page=6) favored a ³A₁ᵤ upper state indirectly. Their single-determinant method could not represent that state. They calculated a ³Eᵤ excitation at about 1.63 eV, well above the measured 1.31 eV, and used this difference together with the polarization evidence available to them.
 
-The same section proposes a neutral metastable state near 1.27 eV and discusses symmetry breaking and charge conversion. These are mechanisms to investigate, not a complete predictive kinetic model. [Paper: Sec. III D, pp. 6-7.]
+Stress spectroscopy changed the upper-state assignment. [Green et al. (2019)](https://doi.org/10.1103/PhysRevB.99.161112) identified the bright upper level as ³Eᵤ and found a dark ³A₂ᵤ partner about 6.8 meV below it. A single calculated excitation at the wrong energy cannot rule out a lower state of the same symmetry when electronic motion couples to lattice vibrations.
 
-## 10. Hyperfine coupling: useful evidence with a visible mismatch
+The 2013 paper also proposed a metastable state near 1.27 eV. The observed 976 nm feature near that energy has a silicon isotope shift and stress response characteristic of a vibration. [Green et al., Fig. 3](https://arxiv.org/pdf/1804.09141#page=4)
+
+## 10. Hyperfine coupling in neutral SiV⁰
 
 **My understanding:** a hyperfine tensor connects electronic spin and nuclear spin. Its isotropic part is one third of the trace; its traceless part describes anisotropy. The contact and dipolar contributions probe different aspects of spin density. A nucleus can have appreciable contact coupling even when the simplest orbital picture places most unpaired density elsewhere. [Paper framework: Sec. II, p. 2, Eqs. (1)-(2); application: Sec. III D, p. 6.]
 
 Table I is worth reading row by row. For 13C, experiment gives Aparallel/Aperpendicular = 66.2/30.2 MHz; their HSE06-cp result gives 68/28 MHz, closer than the older LDA-nocp pair 51/12 MHz. For 29Si, however, experiment gives 76.3/78.9 MHz, older LDA-nocp gives 78/82 MHz, and HSE06-cp gives 92/97 MHz. The newer column is **not uniformly better**. [Paper: Table I, p. 6.]
 
-The methods and introduction mention **28Si** for hyperfine calculations, while Table I and the explanatory discussion use **29Si**. This looks like an isotope-label typo: 28Si has I = 0 and cannot produce the ordinary spin hyperfine splitting in question; 29Si has I = 1/2, as listed in the [NIST silicon isotope table, spin column](https://physics.nist.gov/PhysRefData/Handbook/Tables/silicontable1_a.htm). I will preserve the source wording in a discrepancy note rather than silently rewriting the paper. [Paper: Sec. I, p. 1; Sec. II, p. 2; Sec. III D and Table I, p. 6.]
+The introduction and methods of [arXiv v2](https://arxiv.org/pdf/1310.2137v2) name ²⁸Si. The corresponding passages in the [published article](https://doi.org/10.1103/PhysRevB.88.235205) use ²⁹Si, consistent with Table I. The [NIST isotope table](https://physics.nist.gov/PhysRefData/Handbook/Tables/silicontable1_a.htm) gives nuclear spin zero for ²⁸Si and one half for ²⁹Si. Only the latter can give the spin hyperfine splitting in this comparison.
 
-The authors emphasize core polarization for carbon. But LDA-nocp versus HSE06-cp also changes functional and supercell size. Their table does not isolate core polarization as the sole cause of the difference. A causal claim would need otherwise matched calculations with the core contribution switched on/off. Our [hyperfine comparison](reports/hyperfine.md) is a transparent table analysis, not a new hyperfine DFT calculation.
+The [hyperfine comparison](reports/hyperfine.md) shows why the metric matters. The mean absolute error for the three principal values falls for carbon and rises for silicon. For carbon, the error in the span of those values increases by 1 MHz. The functional, supercell size and treatment of core polarization all change together. Isolating the role of core polarization would require a matched comparison.
 
 ## 11. What did their method leave outside its reach?
 
-I want to write down the actual scale rather than hide it behind “an ab initio calculation.” These are **the paper's settings**, not a ready-made input recipe for our Mac. [Paper: Sec. II, pp. 2-3.]
+The settings below come from Sec. II, pp. 2-3. The authors chose different numerical settings for some observables.
 
 | Method ingredient | What the paper uses | What I should remember |
 |---|---|---|
-| Code and core treatment | VASP 5.3.2, PAW; projectors supplied with version 5.2 | This is distinct from choosing a QE pseudopotential. |
+| Code and core treatment | VASP 5.3.2 for general calculations, PAW with projectors supplied with version 5.2 | The published methods specify VASP 5.3.3 for hyperfine calculations. |
 | Main functional | HSE06, 25% mixing, screening 0.2 Å−1 | PBE is also used in establishing bulk settings; it is a different approximation. |
 | Defect-cell sampling | The paper's “512-atom supercell” scale, Γ only | Treat this as the nominal host-supercell scale, not a claim that every defect configuration literally has 512 nuclei after removal/insertion. |
 | Bulk primitive-cell sampling | 8 × 8 × 8; PBE total-energy check at 12 × 12 × 12 | The bulk check is separate from defect Γ sampling and is not a convergence proof for every defect observable. |
@@ -137,16 +138,14 @@ I want to write down the actual scale rather than hide it behind “an ab initio
 | Charged cells | Potential alignment and Lany-Zunger charge-correction scheme, paper Ref. 33 | Keep the correction convention with the total energies and reference. |
 | Excitations | Constrained DFT | Check whether the desired term can be represented by the chosen determinant. |
 
-Those choices matter for both cost and interpretation. A QE study needs its own compatible pseudopotentials and observable-specific convergence checks. The paper permits static distortions but explicitly says the dynamic coupling of vibrations and electronic states is not captured. A relaxed lower-symmetry geometry therefore does not determine the full dynamic Jahn-Teller behavior or its optical fine structure. [Paper: Sec. III C, pp. 4-5.]
+Changing the electronic-structure code requires compatible pseudopotentials and fresh convergence checks. The paper permits static distortions but omits the dynamic coupling of vibrations and electronic states. A relaxed structure alone cannot determine the full dynamic Jahn-Teller behavior or its optical fine structure. [Paper, Sec. III C, pp. 4-5.]
 
-My questions divide into three buckets: concepts I need to learn, limitations the 2013 paper states, and possible research directions requiring newer literature. Dynamic Jahn-Teller treatment belongs in the second bucket **for this paper**; subsequent work exists. [Selective later comparison](reports/literature_followup.md) must come before any claim of novelty.
+The [follow-up papers](reports/literature_followup.md) describe how later models treated dynamic Jahn-Teller coupling and how to check those models against polarization measurements.
 
-Other boundaries I should keep visible: a charge-state formation-energy diagram is equilibrium thermodynamics, not an optical pumping simulation; a proposed shelving pathway does not give transition rates; a large supercell reduces but does not prove elimination of every finite-size error; and a PBE calculation in Quantum ESPRESSO would be a different model, not an exact reproduction of this HSE06/VASP study.
+The formation-energy diagram describes equilibrium. Predicting optical pumping or shelving rates would require additional information. Finite-size errors can persist even in a large supercell.
 
-## 12. What can I use now?
+## 12. Worked examples
 
-The prepared package contains three small, inspectable calculations: a reconstruction of charge-state crossing lines from stated transition levels; parity mixing in a deliberately simplified Hamiltonian; and quantified agreement and mismatch in Table I. Their reports are [charge states](reports/charge_states.md), [parity mixing](reports/parity_mixing.md), and [hyperfine](reports/hyperfine.md). Each report links the executed run, its checks, and its limits. Those calculation records do not mean that I have already mastered the underlying derivations.
+The [six-bond construction](examples/six-bonds/README.md) derives the orbital labels in Fig. 2. The three numerical exercises cover [charge-state crossings](reports/charge_states.md), [parity mixing](reports/parity_mixing.md) and [hyperfine couplings in neutral SiV⁰](reports/hyperfine.md).
 
-For a supervisor discussion, the useful output is a chain I can explain: **question → assumptions → calculation or paper evidence → result → limits → next question**. A disagreement can be useful if it is traceable. I do not need to call an illustrative model “new physics,” and I should not use a good-looking plot to cover up a missing physical ingredient.
-
-The next reading tasks and unresolved confusions are in [the reading map](notes/reading_map.md), [glossary](notes/glossary.md), and [question log](notes/questions.md). The short meeting entry point is [the supervisor brief](reports/supervisor_brief.md). The scientific goal for this first stage is to make my present understanding inspectable enough that someone can correct it.
+Use the [reading map](notes/reading_map.md), [glossary](notes/glossary.md) and [questions](notes/questions.md) to check which conclusions follow directly from the paper.

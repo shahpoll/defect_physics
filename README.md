@@ -1,81 +1,40 @@
-# Defect physics: working notes
+# The silicon-vacancy center in diamond
 
-[![Build and publish](https://github.com/shahpoll/defect_physics/actions/workflows/publication.yml/badge.svg)](https://github.com/shahpoll/defect_physics/actions/workflows/publication.yml)
+[Read the illustrated notebook](https://shahpoll.github.io/defect_physics/) · [Work through the derivation](examples/six-bonds/README.md) · [Reproduce the calculations](#reproduce-the-calculations)
 
-Reading notes, questions, and three small Python exercises while learning point-defect physics. First paper: **Gali and Maze (2013), silicon-vacancy center in diamond**. Work in progress; present understanding, assumptions, and gaps kept visible.
+**Why do six carbon dangling bonds give two individual orbitals and two pairs?** The six carbon neighbors of silicon form two triangles. Pairing opposite sites gives three even and three odd combinations. Within each group of three, one combination has equal amplitudes and the other two have amplitudes that sum to zero.
 
-**[Open the reading website](https://shahpoll.github.io/defect_physics/)**
+![Signed amplitudes on six carbon sites. In the upper row, opposite sites have equal coefficients. In the lower row their signs reverse.](examples/six-bonds/combinations.png)
 
-## Reading
+The [worked example](examples/six-bonds/README.md) constructs all six orbitals from the ideal geometry in [Gali and Maze (2013), Fig. 2](https://arxiv.org/pdf/1310.2137v2#page=3). A separate count of the sites fixed by each of the 12 symmetry operations gives the same result, $A_{1g} \oplus E_g \oplus A_{2u} \oplus E_u$.
 
-- [Reading notes](https://shahpoll.github.io/defect_physics/#study-notes)
-- [Exercise 1: charge states](https://shahpoll.github.io/defect_physics/#charge-states)
-- [Exercise 2: parity and mixing](https://shahpoll.github.io/defect_physics/#parity-mixing)
-- [Exercise 3: hyperfine comparison](https://shahpoll.github.io/defect_physics/#hyperfine)
-- [Working glossary](https://shahpoll.github.io/defect_physics/#glossary)
-- [Questions for discussion](https://shahpoll.github.io/defect_physics/#questions)
+## Three numerical exercises
 
-Source: [Gali and Maze, Physical Review B 88, 235205 (2013)](https://doi.org/10.1103/PhysRevB.88.235205). Page references use the [8-page arXiv v2 manuscript](https://arxiv.org/pdf/1310.2137v2).
-
-## Calculations already in the notebook
-
-| Exercise | Calculation | Limit |
+| Question | Approach | What the calculation shows |
 |---|---|---|
-| Charge states | Relative formation-energy lines and lower envelope | Published crossings; arbitrary common offset; no new DFT or absolute formation energies |
-| Parity and mixing | Parity test and two-state diagonalization | Dimensionless teaching model; no physical strain coefficient, rate, or lifetime |
-| Hyperfine | Table I tensor decomposition and component comparison | Published constants; no new spin-density or EPR calculation |
+| [Which charge state has the lowest energy?](reports/charge_states.md) | Reconstruct three lines from the published transition levels. | At 1.785 eV the neutral and doubly negative lines cross, but the singly negative state lies 0.355 eV lower. |
+| [How does breaking inversion affect a transition?](reports/parity_mixing.md) | Diagonalize a dimensionless two-state model. | At weak coupling, the borrowed dipole strength grows quadratically. A physical strain coefficient would require more information. |
+| [Does the newer hyperfine calculation improve agreement?](reports/hyperfine.md) | Compare the principal values in Table I for neutral SiV⁰ with experiment. | Mean absolute error falls from 17.20 to 2.07 MHz for ¹³C and rises from 2.63 to 17.30 MHz for ²⁹Si. |
 
-- Carbon: newer theory column closer to experiment. Silicon: worse agreement. Both retained.
-- Reference figures, CSVs, metrics, and exact input/code snapshots: [runs/first_study](runs/first_study/).
-- Evidence hashes and local-record omissions: [public provenance](references/public_provenance.md).
-- Original mathematical checks: [test record](reports/verification.txt). Current checks run in GitHub Actions.
+The [reading notes](Rudimentary_Notes_Gali_n_Maze.md) and [follow-up papers](reports/literature_followup.md) trace how stress spectroscopy changed the assignment of the 946 nm line. The [source register](references/sources.md) distinguishes the preprint from the published article.
 
-## Edit and preview HTML
+## Reproduce the calculations
 
-Use **Python 3.13** with the pinned requirements:
+Use Python 3.13 from the repository root. The six-bond script prints the coefficients, fixed-site counts and multiplicities.
 
 ```sh
 python3.13 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt -r requirements-publication.txt
+.venv/bin/python examples/six-bonds/six_bonds.py
 make test
-make preview
+make site
 ```
 
-Open <http://localhost:8000>. Stop with Control-C. After editing, rebuild with `make site` and reload; the preview does not watch files.
+Open `build/site/index.html` locally. [Build and editing notes](publication/web-notes/README.md) describe the HTML reader and optional print version.
 
-- Edit the six Markdown drafts in [publication/web-notes](publication/web-notes/).
-- Section selection: [publication/content.json](publication/content.json), using `site_path`.
-- Layout: [publication/site.html](publication/site.html) and [publication/study.css](publication/study.css).
-- Links and figures in each draft resolve from its original `path` in the config. Read the result in the website; GitHub's Markdown view uses a different relative-link base.
-- Figures come from the existing Python reference outputs. No duplicate figure source.
-- Native MathML; local styles; no external math renderer or web fonts.
+- Run `make examples` to redraw the six-bond diagram. The [tests](tests/test_six_bonds.py) check the construction against Cartesian site coordinates and group characters.
+- Run `.venv/bin/python run_study.py` for all three numerical exercises. Each run gets a fresh directory. The [reference results](runs/first_study/) contain inputs, code snapshots, CSVs, figures and checks. [Provenance](references/public_provenance.md) records their hashes.
 
-The earlier root/report Markdown sources remain separate from these HTML drafts. Three supporting HTML drafts are archived locally and excluded from Git. They are omitted from the website.
+## Scope
 
-## Reproduce the calculations
-
-After setup, create a new study run:
-
-```sh
-.venv/bin/python run_study.py
-```
-
-Existing output folders are refused. To run one exercise:
-
-```sh
-PYTHONPATH=src .venv/bin/python -m siv_study.charge_states --input data/charge_states.json --output runs/my_charge_trial
-```
-
-Replace `charge_states` and its input with `parity_mixing` or `hyperfine` as needed. See [run policy](runs/README.md). New trials do not replace the selected reference evidence.
-
-## Publication and printing
-
-- Push to `main`: tests, reference-hash verification, HTML build, GitHub Pages deployment.
-- This presentation revision does not create new study runs or compile/publish PDFs in CI.
-- PDF downloads are disabled, including cached copies. Print wording will be revised separately.
-- The manual `make pdf` pipeline is retained for a later print build; it uses the earlier Markdown sources and requires Typst CLI **0.14.2**. It does not yet reflect the current HTML wording.
-- Generated HTML/PDFs, environments, caches, private local records, publisher PDFs, and large simulation outputs stay excluded from Git.
-
-## Next study step
-
-Discuss the notes and questions, then choose more symmetry/vibronic reading or [a bulk-diamond QE benchmark](reports/qe_next_step.md). The first study uses Python. Defect-cell cost and accuracy need separate checks.
+This study notebook uses published data, symmetry arguments and a two-state teaching model. It contains no new first-principles calculations or experimental measurements. Codex helped draft the explanations and generate the Python code, tests and figures.

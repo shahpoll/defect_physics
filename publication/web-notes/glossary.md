@@ -1,6 +1,6 @@
 # Working glossary
 
-- For the [reading notes](../Rudimentary_Notes_Gali_n_Maze.md); definitions ≠ completed derivations.
+- For the [reading notes](../../Rudimentary_Notes_Gali_n_Maze.md); definitions ≠ completed derivations.
 - Paper pages: [arXiv v2, 8-page PDF](https://arxiv.org/pdf/1310.2137v2).
 
 | Term | My working meaning | Check I should be able to do |
