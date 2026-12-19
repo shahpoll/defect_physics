@@ -1,0 +1,56 @@
+{
+  "source_checks": {
+    "equal": {
+      "electrons": 253.00000000000057,
+      "spin_muB": 1.000000000000039,
+      "absolute_spin_muB": 1.1176695002874022,
+      "xml_absolute_spin_muB": 1.117669500287403,
+      "source_sha256": "64ce85ab0665a8e0d951d18bbb2838b8bbf56d932d923c93f2f1439d6f1bc39c"
+    },
+    "A": {
+      "electrons": 252.9999999999838,
+      "spin_muB": 1.0000000000165985,
+      "absolute_spin_muB": 1.195620266400962,
+      "xml_absolute_spin_muB": 1.195620266400952,
+      "source_sha256": "3e8acb158f494258e9bbbf2774780db20b219ea5b007abca0edb75a2895e8740"
+    },
+    "B": {
+      "electrons": 253.00000000000372,
+      "spin_muB": 0.9999999999968089,
+      "absolute_spin_muB": 1.1956660605847835,
+      "xml_absolute_spin_muB": 1.195666060584758,
+      "source_sha256": "9d175d0e946b0c897484f9ecd60d5d1660c8808ec59f5ba93bdc96de797290de"
+    }
+  },
+  "grid": [
+    81,
+    81,
+    81
+  ],
+  "relative_L2": {
+    "spin": {
+      "self_C3": {
+        "equal": 1.4462638252215698e-05,
+        "A": 1.0402838322144499,
+        "B": 1.0402989667911124
+      },
+      "AB_same_axes": 1.0419310548689111,
+      "AB_predicted_C3": 0.0032767447536120146,
+      "AB_reverse_C3": 1.038654576455106,
+      "AB_residual_over_unrotated_difference": 0.003144876753888743,
+      "AB_residual_relative_to_polarization_response": 0.005454593579688385
+    },
+    "charge": {
+      "self_C3": {
+        "equal": 4.1557058419144e-08,
+        "A": 0.009109332957940001,
+        "B": 0.00910934150005326
+      },
+      "AB_same_axes": 0.009123929262309498,
+      "AB_predicted_C3": 2.9256749228129183e-05,
+      "AB_reverse_C3": 0.009094674730709828,
+      "AB_residual_over_unrotated_difference": 0.003206595358974052,
+      "AB_residual_relative_to_polarization_response": 0.005559071485752703
+    }
+  }
+}

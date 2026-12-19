@@ -38,9 +38,10 @@ $$
 - The table gives the minimum inside each interval. At 1.43 eV the neutral and singly negative states tie for the minimum. At 2.14 eV the singly and doubly negative states tie. The endpoints 0 and 5.34 eV mark the band edges.
 - Floating-point representation: 2.1400000000000006 may appear for 2.14 eV.
 
-![Relative formation-energy lines and their lower envelope](../../runs/first_study/charge_states/relative_formation_energies.png)
+![Solid segments trace the lowest formation energy. Open circles mark changes in the stable charge at 1.43 and 2.14 eV.](../../figures/charge.png)
 
-- q = 0 / −2 crossing: **1.785 eV**; q = −1 lower by **0.355 eV** there → inactive crossing, not an envelope boundary.
+In the inset, × marks where the q = 0 and q = −2 lines intersect. Their relative formation energies both vanish at **1.785 eV** above the VBM. At that point the q = −1 line lies **0.355 eV** lower, since 1.43 − 1.785 = −0.355 eV. The pairwise crossing leaves the lower envelope unchanged.
+
 - Increasing E_F favors added electrons → more negative q gives a more negative slope.
 - Envelope = thermodynamic minimum among included states.
 - **Limit:** no charge fractions, optical pumping dynamics, conversion rates, or laser-induced populations.
@@ -59,6 +60,7 @@ At a specified Fermi level and temperature, equilibrium fractions depend on the 
 ## Files / rerun
 
 - Input: [charge_states.json](../../data/charge_states.json).
+- The [plotting script](../../figures/teaching.py) verifies its inputs against their recorded hashes before drawing the figure.
 - Results: [intervals](../../runs/first_study/charge_states/stable_charge_intervals.csv), [full curves](../../runs/first_study/charge_states/relative_formation_energies.csv), [checks](../../runs/first_study/charge_states/metrics.json).
 - Input/code snapshots + result hashes: [public provenance](../../references/public_provenance.md) ([JSON](../../references/public_provenance.json)). Original execution records local and unchanged; public record omits machine paths and commands.
 - Commands: [README](../../README.md#reproduce-the-calculations).

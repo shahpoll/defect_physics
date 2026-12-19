@@ -28,13 +28,19 @@ class PublicationTests(unittest.TestCase):
         math = [n["c"][1] for n in builder.walk(parity_ast) if n.get("t") == "Math"]
         self.assertTrue(any("pmatrix" in equation for equation in math))
 
-    def test_figures_resolve_to_the_diagram_and_three_reference_assets(self):
-        diagram = ROOT / "examples/six-bonds/combinations.png"
-        self.assertIn(diagram, self.publication.images)
-        images = self.publication.images - {diagram}
-        self.assertEqual(len(images), 3)
-        self.assertTrue(all(path.is_relative_to(ROOT / "runs/first_study") for path in images))
-        self.assertTrue(all(path.suffix == ".png" for path in images))
+    def test_current_figures_and_frozen_references(self):
+        expected = {
+            "examples/six-bonds/combinations.png", "examples/rotation-pair/rotation.png",
+            "research/geometry/structure.png", "research/geometry/optical.png",
+            "research/orbitals/orbitals.png", "research/occupations/occupations.png",
+            "research/occupations/orientation.png", "figures/charge.png",
+            "figures/mixing.png", "figures/hyperfine.png",
+        }
+        self.assertEqual({ROOT / name for name in expected}, self.publication.images)
+        self.assertEqual(len(list((ROOT / "runs/first_study").glob("*/*.png"))), 3)
+        for extra in ["research/geometry/lattice.png", "publication/reader.js"]:
+            self.assertIn(ROOT / extra, self.publication.input_files)
+            self.assertTrue((ROOT / extra).is_file())
 
     def test_site_drafts_retain_scientific_tables_equations_and_figure_targets(self):
         scientific = {"study-notes", "charge-states", "parity-mixing", "hyperfine"}

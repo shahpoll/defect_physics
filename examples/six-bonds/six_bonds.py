@@ -71,46 +71,51 @@ def decompose():
 
 
 def plot(path):
-    """Plot the signed integer coefficients, without rescaling by column."""
+    """Show the unnormalized carbon amplitudes viewed from the positive [111] end."""
+    import sys
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from matplotlib.patches import Circle, Polygon
 
-    ink, teal, rust = "#122F40", "#006D69", "#B04423"
-    fig, axes = plt.subplots(2, 3, figsize=(9, 5.95), facecolor="white")
-    fig.subplots_adjust(left=.02, right=.98, top=.945, bottom=.082, wspace=.03, hspace=.12)
-    # Orthographic schematic seen from the positive end of [111].
-    a = np.pi/2 + 2*np.pi*np.arange(3)/3
-    tri = np.column_stack((np.cos(a), np.sin(a)))
-    pos = np.vstack((tri, -tri))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
+    import plotstyle as st
+    st.apply()
+    fig, axes = plt.subplots(2, 3, figsize=(7.2, 4.63))
+    fig.subplots_adjust(left=.086, right=.982, top=.983, bottom=.083, wspace=.02, hspace=.085)
+    angles = np.pi/2 + 2*np.pi*np.arange(3)/3
+    triangle = np.column_stack((np.cos(angles), np.sin(angles)))
+    sites = np.vstack((triangle, -triangle))
     labels = [r"$a_{1g}$", r"$e_{g,x}$", r"$e_{g,y}$",
               r"$a_{2u}$", r"$e_{u,x}$", r"$e_{u,y}$"]
     for i, (ax, vector) in enumerate(zip(axes.flat, coefficients().T)):
         ax.set_aspect("equal")
-        ax.set_xlim(-1.49, 1.49)
-        ax.set_ylim(-1.36, 1.54)
+        ax.set(xlim=(-1.58, 1.58), ylim=(-1.34, 1.68))
         ax.set_axis_off()
-        for points, style in [(tri, "-"), (-tri, (0, (3, 2)))]:
-            ax.add_patch(Polygon(points, closed=True, fill=False,
-                                 edgecolor="#869DA5", lw=1.35, linestyle=style))
-        ax.add_patch(Circle((0, 0), .126, facecolor="#E5EDF0", edgecolor="none"))
-        ax.text(0, 0, "Si", ha="center", va="center", color=ink, size=9)
-        for j, ((x, y), value) in enumerate(zip(pos, vector)):
-            fill = teal if value > 0 else rust if value < 0 else "#FFFFFF"
-            edge = fill if value else "#8DA3AA"
-            ax.add_patch(Circle((x, y), .204, facecolor=fill, edgecolor=edge, lw=1.2))
-            ax.text(x, y, f"{value:+d}".replace("-", "−") if value else "0",
-                    ha="center", va="center", size=11.3, fontweight="bold",
-                    color="white" if value else "#546873")
+        for points, line in [(triangle, "-"), (-triangle, (0, (3.5, 2.5)))]:
+            ax.add_patch(Polygon(points, closed=True, fill=False, edgecolor="#75818D",
+                                 lw=1.0, linestyle=line))
+        ax.add_patch(Circle((0, 0), .17, facecolor="#EFF2F5", edgecolor="#9CA8B4", lw=.55))
+        ax.text(0, 0, "Si", va="center", ha="center", fontsize=8.6)
+        for j, ((x, y), value) in enumerate(zip(sites, vector)):
+            color = st.BLUE if value > 0 else st.RUST if value < 0 else "white"
+            ax.add_patch(Circle((x, y), .212, facecolor=color, lw=.85,
+                                edgecolor=color if value else "#8595A3"))
+            sign = f"{value:+d}".replace("-", "−") if value else "0"
+            ax.text(x, y, sign, va="center", ha="center", size=10.4, weight="bold",
+                    color="white" if value else st.GRAY)
             if i % 3 == 0:
                 side = 1 if x >= 0 else -1
-                ax.text(x + side*.28, y, LABELS[j], ha="left" if side > 0 else "right",
-                        va="center", color=ink, size=9.5)
-        ax.text(0, 1.47, labels[i], ha="center", va="center", size=17, color=ink)
-    fig.text(.5, .039, "Upper row   even under inversion     /     Lower row   odd under inversion",
-             ha="center", color=ink, size=11)
-    fig.savefig(path, dpi=180, facecolor="white", metadata={"Title": "Six dangling-bond combinations"})
+                ax.text(x + side*.28, y, rf"${LABELS[j][0]}_{{{LABELS[j][1]}}}$",
+                        ha="left" if side > 0 else "right", va="center", fontsize=9.5)
+        ax.text(0, 1.49, labels[i], fontsize=13.5, ha="center", va="center")
+    for i, label in enumerate((r"Even $(g)$", r"Odd $(u)$")):
+        box = axes[i, 0].get_position()
+        fig.text(.045, box.y0 + .445 * box.height, label, rotation=90, size=10.6,
+                 ha="center", va="center")
+    fig.text(.525, .035, r"Signed amplitudes before normalization     $\cdot$     View along $[111]$",
+             fontsize=9.4, ha="center", va="center")
+    fig.savefig(path, dpi=st.DPI, facecolor="white", metadata={"Title": "Six carbon orbitals"})
     plt.close(fig)
 
 

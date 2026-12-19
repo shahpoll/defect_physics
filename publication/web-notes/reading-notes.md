@@ -1,6 +1,6 @@
 # Reading notes
 
-Source: Adam Gali & Jeronimo R. Maze, [PRB 88, 235205 (2013)](https://doi.org/10.1103/PhysRevB.88.235205). Reading copy: [arXiv:1310.2137v2](https://arxiv.org/pdf/1310.2137v2), 14 October 2013, 8 PDF pages. Page refs below: arXiv v2, 1-based; published layout: 7 pages.
+M. Shahnoor Rahman recommended [Gali and Maze, Phys. Rev. B 88, 235205 (2013)](https://doi.org/10.1103/PhysRevB.88.235205) as the starting point for this study. Page references follow the [eight-page preprint](https://arxiv.org/pdf/1310.2137v2).
 
 DC - direct calculation, not experimental proof. IS - indirect support. PR - proposed mechanism/assignment. MU - understanding to check.
 
@@ -80,10 +80,12 @@ $$
 
 | Quantity | What changes? | What it tells me |
 |---|---|---|
-| One-electron orbital energy | An eigenvalue in a specified electronic calculation | Location/character of an orbital relative to a chosen reference |
+| One-electron orbital energy | An eigenvalue in a specified electronic calculation | Energy relative to a stated reference. Orbital character requires the wavefunction or its projections. |
 | Many-electron excitation energy | Electronic state, with the same overall charge | Cost of an excitation under specified geometric conditions |
 | Optical ZPL energy | Ground and excited electronic states at their relaxed minima | An electronic transition energy, with vibrational qualifications |
-| Thermal charge-transition level | Charge state and electron exchange with a reservoir | Fermi level where relaxed defect formation energies cross |
+| Thermal charge-transition level | Charge state and electron exchange with a reservoir | Fermi level where two relaxed formation energies are equal |
+
+A stability boundary occurs where the charge state with the lowest formation energy changes. In the [three-state reconstruction](../../reports/charge_states.md), the neutral and doubly negative lines cross at 1.785 eV above the VBM. The singly negative state lies 0.355 eV below both at the crossing and remains the minimum from 1.43 to 2.14 eV.
 
 - Optical excitation: electron rearrangement; total defect charge need not change.
 - Charge conversion: charge exchange with a reservoir/host.

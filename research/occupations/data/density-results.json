@@ -1,0 +1,344 @@
+{
+  "A": {
+    "packing": "half",
+    "stored_G": 135549,
+    "residuals": {
+      "spin": {
+        "max_conjugate_error": 0.0,
+        "max_imaginary": 1.1273955266652234e-17
+      },
+      "charge": {
+        "max_conjugate_error": 0.0,
+        "max_imaginary": 1.1557262234413368e-16
+      }
+    },
+    "grid": [
+      81,
+      81,
+      81
+    ],
+    "electrons": 252.9999999999838,
+    "spin_muB": 1.0000000000165985,
+    "absolute_spin_muB": 1.195620266400962,
+    "xml_absolute_spin_muB": 1.195620266400952,
+    "xml_spin_muB": 1.000000000016599,
+    "xml_electrons": 253.0,
+    "source_sha256": "3e8acb158f494258e9bbbf2774780db20b219ea5b007abca0edb75a2895e8740",
+    "xml_sha256": "50864f23d302d296d0cbb399f9b78a6f6084b3ebf4d24f66cadb25ffe7863924",
+    "self_C3": 1.0402838322144499,
+    "charge_self_C3": 0.009109332957940001,
+    "comparisons": {}
+  },
+  "equal": {
+    "packing": "half",
+    "stored_G": 135549,
+    "residuals": {
+      "spin": {
+        "max_conjugate_error": 0.0,
+        "max_imaginary": 7.09286938357565e-18
+      },
+      "charge": {
+        "max_conjugate_error": 0.0,
+        "max_imaginary": 1.2261227522369676e-16
+      }
+    },
+    "grid": [
+      81,
+      81,
+      81
+    ],
+    "electrons": 253.00000000000057,
+    "spin_muB": 1.000000000000039,
+    "absolute_spin_muB": 1.1176695002874022,
+    "xml_absolute_spin_muB": 1.117669500287403,
+    "xml_spin_muB": 1.000000000000077,
+    "xml_electrons": 253.0,
+    "source_sha256": "64ce85ab0665a8e0d951d18bbb2838b8bbf56d932d923c93f2f1439d6f1bc39c",
+    "xml_sha256": "d071bc93d7a159d1f1d42f63b0479c5b9776082359a096d27c31a5e888c186e3",
+    "self_C3": 1.4462638252215698e-05,
+    "charge_self_C3": 4.1557058419144e-08,
+    "comparisons": {
+      "A": {
+        "same_axes": 0.6009129498354137,
+        "predicted_C3": 0.6009145829044638,
+        "reverse_C3": 0.600914606318139,
+        "charge_same_axes": 0.005263080866041342
+      }
+    }
+  },
+  "B": {
+    "packing": "half",
+    "stored_G": 135549,
+    "residuals": {
+      "spin": {
+        "max_conjugate_error": 0.0,
+        "max_imaginary": 1.1351650927348829e-17
+      },
+      "charge": {
+        "max_conjugate_error": 0.0,
+        "max_imaginary": 1.0188006442643639e-16
+      }
+    },
+    "grid": [
+      81,
+      81,
+      81
+    ],
+    "electrons": 253.00000000000372,
+    "spin_muB": 0.9999999999968089,
+    "absolute_spin_muB": 1.1956660605847835,
+    "xml_absolute_spin_muB": 1.195666060584758,
+    "xml_spin_muB": 0.9999999999968489,
+    "xml_electrons": 253.0,
+    "source_sha256": "9d175d0e946b0c897484f9ecd60d5d1660c8808ec59f5ba93bdc96de797290de",
+    "xml_sha256": "c1263a34f452e6d73a9db50e9ac8ecd29446863c45f19026d04e302f31a933f3",
+    "self_C3": 1.0402989667911124,
+    "charge_self_C3": 0.00910934150005326,
+    "comparisons": {
+      "A": {
+        "same_axes": 1.0419310548689111,
+        "predicted_C3": 0.0032767447536120146,
+        "reverse_C3": 1.038654576455106,
+        "charge_same_axes": 0.009123929262309498
+      },
+      "equal": {
+        "same_axes": 0.766478948286488,
+        "predicted_C3": 0.7664768586183173,
+        "reverse_C3": 0.7664789648857963,
+        "charge_same_axes": 0.005263179076408912
+      }
+    }
+  },
+  "equalA": {
+    "packing": "half",
+    "stored_G": 135549,
+    "residuals": {
+      "spin": {
+        "max_conjugate_error": 0.0,
+        "max_imaginary": 7.047270613597478e-18
+      },
+      "charge": {
+        "max_conjugate_error": 0.0,
+        "max_imaginary": 1.3154760853092098e-16
+      }
+    },
+    "grid": [
+      81,
+      81,
+      81
+    ],
+    "electrons": 253.0000000000005,
+    "spin_muB": 1.0000000000000049,
+    "absolute_spin_muB": 1.117975224115243,
+    "xml_absolute_spin_muB": 1.117975224115251,
+    "xml_spin_muB": 1.00000000000002,
+    "xml_electrons": 253.0,
+    "source_sha256": "59f14a018767c553df7b81856b90b464d064c0ec7799a4ed7c9d349571038208",
+    "xml_sha256": "636fb175a7e447ec2c695845682324aeb7c742d7cfa7acbff11c0a7115d93b9c",
+    "self_C3": 0.0005119245592259178,
+    "charge_self_C3": 1.0991721587776514e-06,
+    "comparisons": {
+      "A": {
+        "same_axes": 0.600791422923234,
+        "predicted_C3": 0.6009616991343906,
+        "reverse_C3": 0.6009622772258932,
+        "charge_same_axes": 0.00526294785398471
+      },
+      "equal": {
+        "same_axes": 0.0006162376413948021,
+        "predicted_C3": 0.0006160150831860082,
+        "reverse_C3": 0.0006161492787969421,
+        "charge_same_axes": 1.1890641135282353e-06
+      },
+      "B": {
+        "same_axes": 0.6009710120097054,
+        "predicted_C3": 0.6009705251444373,
+        "reverse_C3": 0.6008001989493597,
+        "charge_same_axes": 0.005263132043568852
+      }
+    }
+  },
+  "integerA": {
+    "packing": "half",
+    "stored_G": 135549,
+    "residuals": {
+      "spin": {
+        "max_conjugate_error": 0.0,
+        "max_imaginary": 1.1207552427277042e-17
+      },
+      "charge": {
+        "max_conjugate_error": 0.0,
+        "max_imaginary": 1.226468463146835e-16
+      }
+    },
+    "grid": [
+      81,
+      81,
+      81
+    ],
+    "electrons": 253.00000000000048,
+    "spin_muB": 1.0000000000000389,
+    "absolute_spin_muB": 1.1998592860189181,
+    "xml_absolute_spin_muB": 1.199859286018943,
+    "xml_spin_muB": 1.000000000000067,
+    "xml_electrons": 253.0,
+    "source_sha256": "d94487c469b50ecc856901b8b792593cb82de63e6f7ab0916bb75e5a5ead58f2",
+    "xml_sha256": "2b066bb6d79b09a8a074e886052d9fc222c95dfff7aa308e3fc68f26fe96e5cc",
+    "self_C3": 1.044913325524058,
+    "charge_self_C3": 0.009168671354600354,
+    "comparisons": {
+      "A": {
+        "same_axes": 0.00444190830444856,
+        "predicted_C3": 1.0442428607849008,
+        "reverse_C3": 1.0439279657277072,
+        "charge_same_axes": 3.452500104883227e-05
+      },
+      "equal": {
+        "same_axes": 0.7720633706044913,
+        "predicted_C3": 0.7720654827375151,
+        "reverse_C3": 0.7720654519455281,
+        "charge_same_axes": 0.005297533077595417
+      },
+      "B": {
+        "same_axes": 1.045884632483252,
+        "predicted_C3": 1.0422813973615361,
+        "reverse_C3": 0.005698384035886975,
+        "charge_same_axes": 0.009154919998385266
+      },
+      "equalA": {
+        "same_axes": 0.7716467328444327,
+        "predicted_C3": 0.7718649766694011,
+        "reverse_C3": 0.7718641080355866,
+        "charge_same_axes": 0.005297400101684883
+      }
+    }
+  },
+  "freeA": {
+    "packing": "half",
+    "stored_G": 135549,
+    "residuals": {
+      "spin": {
+        "max_conjugate_error": 0.0,
+        "max_imaginary": 1.0890140173261144e-17
+      },
+      "charge": {
+        "max_conjugate_error": 0.0,
+        "max_imaginary": 1.1226357208482655e-16
+      }
+    },
+    "grid": [
+      81,
+      81,
+      81
+    ],
+    "electrons": 253.00000000000534,
+    "spin_muB": 0.9999999999950406,
+    "absolute_spin_muB": 1.1960827190175967,
+    "xml_absolute_spin_muB": 1.196082719017574,
+    "xml_spin_muB": 0.9999999999950618,
+    "xml_electrons": 253.0,
+    "source_sha256": "61deff17b8ef4d2e5416e74b9f832b42d3f3a3fb6d52c5a875d3aa005140155e",
+    "xml_sha256": "fa357b2f44967c9043a0e8383bffee21935a9e3923cffca0889a2ebe7f58021a",
+    "self_C3": 1.0406881477008807,
+    "charge_self_C3": 0.009109359137680599,
+    "comparisons": {
+      "A": {
+        "same_axes": 0.0033708882043016817,
+        "predicted_C3": 1.0423095035861762,
+        "reverse_C3": 1.0390093589516718,
+        "charge_same_axes": 2.9151297852593896e-05
+      },
+      "equal": {
+        "same_axes": 0.767021225986499,
+        "predicted_C3": 0.767023344127252,
+        "reverse_C3": 0.7670233012381291,
+        "charge_same_axes": 0.0052632145104427866
+      },
+      "B": {
+        "same_axes": 1.0439389164620956,
+        "predicted_C3": 1.037361168257522,
+        "reverse_C3": 0.006611860941491874,
+        "charge_same_axes": 0.009138392240049252
+      },
+      "equalA": {
+        "same_axes": 0.7666063116211941,
+        "predicted_C3": 0.7668251535568336,
+        "reverse_C3": 0.7668230461481891,
+        "charge_same_axes": 0.005263081562744525
+      },
+      "integerA": {
+        "same_axes": 0.0049478632851475916,
+        "predicted_C3": 1.0429962173297258,
+        "reverse_C3": 1.0400075835182012,
+        "charge_same_axes": 4.348790023779697e-05
+      }
+    }
+  },
+  "narrowA": {
+    "packing": "half",
+    "stored_G": 135549,
+    "residuals": {
+      "spin": {
+        "max_conjugate_error": 0.0,
+        "max_imaginary": 1.0472335529658916e-17
+      },
+      "charge": {
+        "max_conjugate_error": 0.0,
+        "max_imaginary": 1.0995358313206891e-16
+      }
+    },
+    "grid": [
+      81,
+      81,
+      81
+    ],
+    "electrons": 253.00000000001356,
+    "spin_muB": 0.9999999999868798,
+    "absolute_spin_muB": 1.1998645537027406,
+    "xml_absolute_spin_muB": 1.199864553702727,
+    "xml_spin_muB": 0.9999999999868115,
+    "xml_electrons": 253.0,
+    "source_sha256": "593c26d65fb320187ab2ff6a3213cc892e073b468e79e9fb1592850dde90b587",
+    "xml_sha256": "e7a3fbd21f7ead936ce6f6773d156cc7c3c894d0db0ff46e1888cd4a59c86b3e",
+    "self_C3": 1.044939110893779,
+    "charge_self_C3": 0.009168853812857704,
+    "comparisons": {
+      "A": {
+        "same_axes": 0.00985757413997656,
+        "predicted_C3": 1.0485019424511122,
+        "reverse_C3": 1.0397450063185742,
+        "charge_same_axes": 8.508157714082917e-05
+      },
+      "equal": {
+        "same_axes": 0.7721629175181922,
+        "predicted_C3": 0.7721650458660406,
+        "reverse_C3": 0.7721649811223175,
+        "charge_same_axes": 0.005297645062015502
+      },
+      "B": {
+        "same_axes": 1.050123820614102,
+        "predicted_C3": 1.038078444225529,
+        "reverse_C3": 0.01286230558903134,
+        "charge_same_axes": 0.009192191408066168
+      },
+      "equalA": {
+        "same_axes": 0.7717461333433476,
+        "predicted_C3": 0.7719661503510861,
+        "reverse_C3": 0.7719617929700376,
+        "charge_same_axes": 0.005297512028250478
+      },
+      "integerA": {
+        "same_axes": 0.008450978176276791,
+        "predicted_C3": 1.049177427109655,
+        "reverse_C3": 1.0407286001930633,
+        "charge_same_axes": 7.546975952673205e-05
+      },
+      "freeA": {
+        "same_axes": 0.0067777753457582985,
+        "predicted_C3": 1.0468865256754019,
+        "reverse_C3": 1.0414405657749068,
+        "charge_same_axes": 5.9531378392052524e-05
+      }
+    }
+  }
+}

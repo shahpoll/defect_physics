@@ -15,6 +15,7 @@
 | g / u | Even / odd under inversion. | Apply inversion twice and recover the original state. |
 | Spin S | Total electronic angular momentum from spin in the model. | Calculate multiplicity 2S + 1. |
 | Spin singlet/doublet/triplet | S = 0, 1/2, 1 respectively. | Explain why 3A2g is spin triplet but orbital singlet. |
+| One-electron orbital energy | An eigenvalue relative to the energy reference of a specified calculation. | Identify the reference and inspect the wavefunction or its projections to assign orbital character. |
 | Orbital degeneracy | Several independent spatial states share an energy in a specified symmetric model. | Say what symmetry or approximation protects the equality. |
 | Kramers degeneracy | Time-reversal-related degeneracy for half-integer total angular momentum under its assumptions. | Do not confuse it with an e orbital's two components. |
 | Electronic configuration | Occupancy of selected orbitals, such as eu4 eg3. | State the omitted filled orbitals and electron/hole convention. |
@@ -31,7 +32,8 @@
 | Γ-point approximation | Sampling the supercell Brillouin zone at Γ only. | Test suitability rather than assume large cells make every observable converged. |
 | Charged-cell correction | Treatment of artifacts from a periodically repeated charged defect and compensating background/reference. | Keep correction and potential alignment with total-energy data. Paper Sec. II, pp. 2-3. |
 | Formation energy | Energy cost relative to specified atom/electron reservoirs, not an optical transition energy. | State chemical potentials and the Fermi-level reference. |
-| Thermal charge-transition level | Fermi level where relaxed formation energies of two charge states are equal. | Find a line crossing and its slope difference. Paper Eq. (4), p. 2. |
+| Thermal charge-transition level | Fermi level where relaxed formation energies of two charge states are equal. | Find a pairwise crossing using paper Eq. (4), p. 2. Then check whether a third state lies lower. |
+| Lower envelope | The minimum formation energy among the included charges at each Fermi level. | Explain why the neutral and doubly negative lines cross at 1.785 eV while the singly negative state remains 0.355 eV lower there. |
 | Fermi level | Electron chemical potential; in formation-energy plots it is a reservoir parameter. | Explain why more positive EF can favor negative charge. |
 | PL | Photoluminescence: light emitted following excitation. | Separate emitted photon energy from the pump energy. |
 | ZPL | Zero-phonon line: the transition without net vibrational quanta in the optical event; theory requires clear vibrational conventions. | Draw relaxed minima and distinguish vertical transitions. |

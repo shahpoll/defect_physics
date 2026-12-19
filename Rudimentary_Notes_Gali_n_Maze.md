@@ -1,6 +1,6 @@
 # Reading Gali and Maze on the silicon-vacancy center in diamond
 
-Which electronic states explain the optical and magnetic signals of a silicon-vacancy defect? These notes follow [Gali and Maze (2013)](https://doi.org/10.1103/PhysRevB.88.235205). Page numbers refer to the [eight-page arXiv v2 manuscript](https://arxiv.org/pdf/1310.2137v2).
+Which electronic states explain the optical and magnetic signals of a silicon-vacancy defect? M. Shahnoor Rahman recommended [Gali and Maze (2013)](https://doi.org/10.1103/PhysRevB.88.235205) as the starting point for this study. Page numbers refer to the [eight-page arXiv v2 manuscript](https://arxiv.org/pdf/1310.2137v2).
 
 A **direct calculation** gives a quantity the authors computed. **Indirect support** combines their results with other evidence. A **proposal** is a mechanism suggested by the authors. The [follow-up notes](reports/literature_followup.md) compare these assignments with independent measurements and later calculations.
 
@@ -61,10 +61,12 @@ This seems central enough to keep as a separate checkpoint.
 
 | Quantity | What changes? | What it tells me |
 |---|---|---|
-| One-electron orbital energy | An eigenvalue in a specified electronic calculation | Location/character of an orbital relative to a chosen reference |
+| One-electron orbital energy | An eigenvalue in a specified electronic calculation | Energy relative to a stated reference. Orbital character requires the wavefunction or its projections. |
 | Many-electron excitation energy | Electronic state, with the same overall charge | Cost of an excitation under specified geometric conditions |
 | Optical ZPL energy | Ground and excited electronic states at their relaxed minima | An electronic transition energy, with vibrational qualifications |
-| Thermal charge-transition level | Charge state and electron exchange with a reservoir | Fermi level where relaxed defect formation energies cross |
+| Thermal charge-transition level | Charge state and electron exchange with a reservoir | Fermi level where two relaxed formation energies are equal |
+
+A stability boundary occurs where the charge state with the lowest formation energy changes. In the [three-state reconstruction](reports/charge_states.md), the neutral and doubly negative lines cross at 1.785 eV above the VBM. The singly negative state lies 0.355 eV below both at the crossing and remains the minimum from 1.43 to 2.14 eV.
 
 **My understanding:** optical excitation rearranges electrons without necessarily changing total defect charge. Charge conversion exchanges charge with a reservoir or the host. A photon can trigger conversion, but the optical excitation energy and thermal charge-transition level are still different quantities.
 

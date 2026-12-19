@@ -57,7 +57,9 @@ At zero coupling the lower state is exactly dark. At lambda=+0.5 or -0.5 its bri
 | 0.001 | 9.999970e-7 | 0.9999970000 |
 | 0.0001 | 9.9999997e-9 | 0.9999999700 |
 
-![Dimensionless eigenenergies and borrowed dipole strength](../runs/first_study/parity_mixing/dimensionless_parity_mixing.png)
+![(a) Excited-state energies in units of Δ. (b) Normalized dipole strength borrowed by the lower state as the coupling changes sign.](../figures/mixing.png)
+
+In panel (b), the solid curve gives the analytic solution. Open circles show every twentieth point from the 401 numerical diagonalizations. The inset uses logarithmic axes for three separate weak-coupling calculations. The dashed line shows the quadratic prediction λ².
 
 Numerical and analytic strengths agree to about 5.6e-17 over the sweep. Eigenvector residuals and normalization errors are below 5e-16. Zero coupling, coupling reversal, conserved total bright weight, and approach to the quadratic limit all pass their checks.
 
@@ -74,6 +76,7 @@ What microscopic perturbation would produce V for a real SiV center, and would i
 ## Trace and rerun
 
 - Input and explicit model choices: [parity_mixing.json](../data/parity_mixing.json).
+- The [plotting script](../figures/teaching.py) verifies its inputs against their recorded hashes before drawing the figure.
 - Results: [parity table](../runs/first_study/parity_mixing/parity_necessary_condition.csv), [sweep](../runs/first_study/parity_mixing/dimensionless_mixing_sweep.csv), [weak limit](../runs/first_study/parity_mixing/weak_mixing_limit.csv), [checks](../runs/first_study/parity_mixing/metrics.json).
 - Input/code snapshots and result hashes: [public provenance](../references/public_provenance.md) ([JSON record](../references/public_provenance.json)). Original execution records remain local and unchanged; the public view explicitly withholds machine paths and commands.
 - Run commands: [README](../README.md#reproduce-the-calculations).

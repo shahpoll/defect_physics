@@ -157,6 +157,7 @@ class Publication:
         self.input_files: set[Path] = {
             self.config_path, self.root / "publication/site.html", self.root / "publication/study.css",
             self.root / "publication/study.typ", self.root / "tools/build_publication.py",
+            self.root / "publication/reader.js", self.root / "research/geometry/lattice.png",
         }
         self.images: set[Path] = set()
         for path in set(self.by_path) | set(self.site_paths.values()):
@@ -299,6 +300,8 @@ class Publication:
             stage.mkdir()
             (stage / "assets").mkdir()
             shutil.copyfile(self.root / "publication/study.css", stage / "assets/study.css")
+            shutil.copyfile(self.root / "publication/reader.js", stage / "assets/reader.js")
+            shutil.copyfile(self.root / "research/geometry/lattice.png", stage / "assets/lattice.png")
             for path in self.images:
                 destination = stage / "assets/figures" / path.relative_to(self.root)
                 destination.parent.mkdir(parents=True, exist_ok=True)
@@ -334,7 +337,13 @@ class Publication:
                         raise BuildError("PDF manifest exists but a PDF is missing; rebuild --format all.")
                     shutil.copyfile(pdf, stage / "downloads" / pdf.name)
                     download_links.append(f'<a class="download-link" href="downloads/{pdf.name}">{label}</a>')
-            navigation = "<ul>" + "".join(f'<li><a href="#{html.escape(s["id"])}">{html.escape(s.get("nav_title", s["title"]))}</a></li>' for s in self.site_sections) + "</ul>"
+            nav = []
+            for s in self.site_sections:
+                if "group" in s:
+                    nav.append(f'<li class="group">{html.escape(s["group"])}</li>')
+                title = html.escape(s.get("nav_title", s["title"]))
+                nav.append(f'<li><a href="#{html.escape(s["id"])}">{title}</a></li>')
+            navigation = "<ul>" + "".join(nav) + "</ul>"
             repository = self.config["source_base_url"].split("/blob/", 1)[0]
             substitutions = {key: html.escape(self.config[key]) for key in ("title", "subtitle", "description", "kicker")}
             substitutions.update(body="\n".join(rendered), navigation=navigation, downloads="".join(download_links), repository_url=html.escape(repository))

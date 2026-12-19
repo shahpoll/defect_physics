@@ -45,15 +45,15 @@ $$
 - Experimental principal-value span: **13C 36.0 MHz**; **29Si 2.6 MHz** → carbon more anisotropic in this comparison.
 - Close A_iso alone ≠ complete tensor agreement.
 
-![Reported hyperfine constants, derived averages, and differences from experiment](../../runs/first_study/hyperfine/hyperfine_comparison.png)
+![(a) Hyperfine couplings for ¹³C and ²⁹Si in neutral SiV⁰. (b) Signed differences from experiment in MHz.](../../figures/hyperfine.png)
 
-- Principal-value mean absolute error; repeated perpendicular eigenvalue counted twice:
+Circles show measurements, open squares show LDA-nocp and triangles show HSE06-cp. Positive residuals in panel (b) mean that theory overestimates the measured coupling. The isotropic average follows from the two axial components. Including it in the error calculation would count the same data twice.
+
+The mean absolute error (MAE) counts the parallel principal value once and the repeated perpendicular value twice. Each signed error δA equals theory minus experiment.
 
 $$
 \mathrm{MAE}=\frac{|\delta A_\parallel|+2|\delta A_\perp|}{3}.
 $$
-
-- δA = theory − experiment, in MHz.
 
 | Isotope | LDA-nocp MAE (MHz) | HSE06-cp MAE (MHz) |
 |---|---:|---:|
@@ -81,6 +81,7 @@ $$
 ## Files / rerun
 
 - Transcription + coordinate choice: [hyperfine.json](../../data/hyperfine.json).
+- The [plotting script](../../figures/teaching.py) verifies its inputs against their recorded hashes before drawing the figure.
 - Results: [derived quantities and errors](../../runs/first_study/hyperfine/hyperfine_derived_quantities.csv), [illustrative tensors](../../runs/first_study/hyperfine/illustrative_tensor_elements.csv), [checks](../../runs/first_study/hyperfine/metrics.json).
 - Input/code snapshots + result hashes: [public provenance](../../references/public_provenance.md) ([JSON](../../references/public_provenance.json)). Original execution records local and unchanged; public record omits machine paths and commands.
 - Commands: [README](../../README.md#reproduce-the-calculations).

@@ -1,32 +1,39 @@
 {
-  "record_scope": "Local checks for the six-bond derivation and three paper exercises. Run make test and make site to check a new revision.",
+  "record_scope": "Local verification of the SiV study and literature exercises. Run make replay and make site for a fresh check.",
   "status": "PASS",
-  "automated_tests": 68,
+  "automated_tests": 114,
+  "test_suites": 7,
   "public_reference_files_verified": 35,
-  "public_text_files_checked": 82,
+  "public_text_files_checked": 133,
   "reference_calculations_and_artifacts_unchanged": true,
   "new_reference_runs": false,
+  "research": {
+    "gamma_endpoints": 7,
+    "gamma_levels_per_endpoint": 13,
+    "matched_occupation_controls": 4,
+    "exchange_spectra": 99,
+    "projected_rotation_blocks": 2,
+    "mesh_representatives": 4,
+    "density_comparison": "Stored grid summary cross-checks and synthetic grid tests",
+    "new_electronic_structure_runs": false
+  },
   "pdf": {
-    "generated_in_this_revision": true,
+    "print_build_verified": true,
     "downloads_enabled": false
   },
   "website": {
     "math_rendering": "native MathML",
-    "source_figures": 4,
-    "visible_sections": 8,
+    "source_figures": 10,
+    "cover_renderings": 1,
+    "visible_sections": 17,
     "internal_links_and_assets_validated": true,
     "generated_output_tracked": false,
-    "offline_viewport_widths_px": [
-      320,
-      390,
-      1280
-    ]
+    "offline_viewport_widths_px": [320, 390, 820, 1280]
   },
   "public_text": {
     "en_or_em_dashes": 0,
     "exact_work_dates_or_timestamps": 0,
     "source_publication_dates_retained": true
   },
-  "scope": "The checks cover the symmetry derivation, numerical exercises and rendering. They make no claim of experimental or first-principles validation.",
-  "reference_outputs_reproduced": 13
+  "scope": "The checks cover numerical replay, file integrity, teaching models and rendering. They cannot establish convergence of the original electronic calculations."
 }

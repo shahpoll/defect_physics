@@ -1,11 +1,9 @@
-# What can six carbon bonds tell us?
+# Can the electrons break the symmetry of the lattice?
 
-Look at the six carbon sites around silicon along the diamond [111] axis. Each site has a partner directly across the center. Add their inward-facing orbitals and the result is even under inversion. Subtract them and the result is odd.
+The six carbon atoms around silicon form two triangles. Rotate the crystal by 120° about [111] and every site lands on an equivalent site. The spin density need not follow that symmetry.
 
-The [six-bond derivation](../examples/six-bonds/README.md) starts from these sums and differences and recovers the symmetry labels in [Gali and Maze, Fig. 2](https://arxiv.org/pdf/1310.2137v2#page=3). Geometry fixes the labels. Which orbitals the electrons occupy is a separate question.
+M. Shahnoor Rahman performed the original 511-atom and 63-atom calculations and asked which orbitals form the two defect pairs. Under his guidance, Shahriar Pollob examined the orbital symmetry and tested what happens when the occupation of one pair changes.
 
-## Checking the paper against measurements
+In a 63-atom cell with the nuclei held fixed, sharing one minority-spin electron equally between two levels leaves them **0.085 meV** apart. Assigning the electron to the lower level gives **527.205 meV**. The same starting density and wavefunctions went into both calculations.
 
-For neutral SiV⁰, the [hyperfine comparison](../reports/hyperfine.md) gives a mixed result. The newer calculation reduces the mean absolute error of the principal values for ¹³C and increases it for ²⁹Si. Even for carbon the span of the principal values moves slightly further from experiment.
-
-The [reading notes](../Rudimentary_Notes_Gali_n_Maze.md) follow another test of the theory. How did measurements under stress change the assignment of the optical line at 946 nm?
+Start with the [six carbon bonds](../examples/six-bonds/README.md) to see where the orbital labels come from, or go directly to the [occupation test](../research/occupations/README.md) and [rotation of the spin pattern](../research/occupations/orientation.md). A [separate momentum mesh](../research/validation/README.md) shows why the Γ-only result needs qualification.

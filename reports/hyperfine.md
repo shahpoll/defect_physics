@@ -44,9 +44,11 @@ The first two numerical columns below are transcribed; the isotropic column is c
 
 The experimental 13C principal-value span is **36.0 MHz**, versus **2.6 MHz** for 29Si. The carbon tensor is substantially more anisotropic in this comparison. Its isotropic value being close is not by itself a complete tensor-agreement test.
 
-![Reported hyperfine constants, derived averages, and differences from experiment](../runs/first_study/hyperfine/hyperfine_comparison.png)
+![(a) Hyperfine couplings for ¹³C and ²⁹Si in neutral SiV⁰. (b) Signed differences from experiment in MHz.](../figures/hyperfine.png)
 
-For a compact numerical comparison, take the mean absolute principal-value error, counting the repeated perpendicular eigenvalue twice:
+Circles show measurements, open squares show LDA-nocp and triangles show HSE06-cp. Positive residuals in panel (b) mean that theory overestimates the measured coupling. The isotropic average follows from the two axial components. Including it in the error calculation would count the same data twice.
+
+The mean absolute error (MAE) counts the parallel principal value once and the repeated perpendicular value twice. Each signed error δA equals theory minus experiment.
 
 $$
 \mathrm{MAE}=\frac{|\delta A_\parallel|+2|\delta A_\perp|}{3}.
@@ -76,6 +78,7 @@ What would otherwise matched calculations with and without the core term show fo
 ## Trace and rerun
 
 - Input transcription and coordinate choice: [hyperfine.json](../data/hyperfine.json).
+- The [plotting script](../figures/teaching.py) verifies its inputs against their recorded hashes before drawing the figure.
 - Results: [derived quantities and errors](../runs/first_study/hyperfine/hyperfine_derived_quantities.csv), [illustrative tensor elements](../runs/first_study/hyperfine/illustrative_tensor_elements.csv), [checks](../runs/first_study/hyperfine/metrics.json).
 - Input/code snapshots and result hashes: [public provenance](../references/public_provenance.md) ([JSON record](../references/public_provenance.json)). Original execution records remain local and unchanged; the public view explicitly withholds machine paths and commands.
 - Run commands: [README](../README.md#reproduce-the-calculations).

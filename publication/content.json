@@ -1,17 +1,25 @@
 {
   "title": "The silicon-vacancy center in diamond",
-  "subtitle": "Orbital symmetry, hyperfine couplings and optical assignments",
-  "description": "Derive the symmetry of six carbon dangling bonds and examine charge states, hyperfine measurements and optical assignments for the silicon-vacancy center in diamond.",
+  "subtitle": "Orbital symmetry and spin density in SiV⁻",
+  "description": "A fixed-ion test of electronic symmetry in SiV⁻ using orbital projections, occupation controls and spin densities from Quantum ESPRESSO.",
   "kicker": "Defect physics",
   "source_base_url": "https://github.com/shahpoll/defect_physics/blob/main/",
   "site_downloads_enabled": false,
   "sections": [
     {
       "id": "starting-point",
-      "title": "What can six carbon bonds tell us?",
+      "title": "Can the electrons break the symmetry of the lattice?",
       "path": "notes/starting-point.md",
       "optional": false,
-      "nav_title": "Introduction"
+      "nav_title": "The question",
+      "group": "Symmetry"
+    },
+    {
+      "id": "structure",
+      "title": "The split vacancy",
+      "nav_title": "Crystal structure",
+      "path": "research/geometry/README.md",
+      "optional": false
     },
     {
       "id": "six-bonds",
@@ -21,12 +29,71 @@
       "nav_title": "Six carbon bonds"
     },
     {
-      "id": "study-notes",
-      "title": "Reading notes",
-      "path": "Rudimentary_Notes_Gali_n_Maze.md",
+      "id": "rotation",
+      "title": "Which orbitals rotate together?",
+      "nav_title": "Rotation test",
+      "path": "examples/rotation-pair/README.md",
+      "optional": false
+    },
+    {
+      "id": "orbitals",
+      "title": "Identifying the SiV⁻ orbitals in a 511-atom cell",
+      "nav_title": "511-atom orbitals",
+      "path": "research/orbitals/README.md",
       "optional": false,
+      "group": "Calculations"
+    },
+    {
+      "id": "occupations",
+      "title": "What happens when one electron is shared between two levels?",
+      "nav_title": "Occupation controls",
+      "path": "research/occupations/README.md",
+      "optional": false
+    },
+    {
+      "id": "orientation",
+      "title": "Does the spin pattern follow a rotated starting state?",
+      "nav_title": "Spin orientation",
+      "path": "research/occupations/orientation.md",
+      "optional": false
+    },
+    {
+      "id": "validation",
+      "title": "Where does the minority electron go?",
+      "nav_title": "Momentum sampling",
+      "path": "research/validation/README.md",
+      "optional": false
+    },
+    {
+      "id": "optical",
+      "title": "What would an optical calculation require?",
+      "nav_title": "Optical transitions",
+      "path": "research/geometry/optical.md",
+      "optional": false
+    },
+    {
+      "id": "methods",
+      "title": "Data, methods and attribution",
+      "nav_title": "Data and credits",
+      "path": "research/README.md",
+      "optional": false,
+      "group": "Reproduction"
+    },
+    {
+      "id": "inputs",
+      "title": "Preparing the 63-atom calculations",
+      "nav_title": "Calculation inputs",
+      "path": "research/occupations/inputs/README.md",
+      "optional": true
+    },
+    {
+      "id": "study-notes",
+      "title": "Reading Gali and Maze",
+      "path": "Rudimentary_Notes_Gali_n_Maze.md",
+      "optional": true,
       "site_path": "publication/web-notes/reading-notes.md",
-      "nav_title": "Reading notes"
+      "nav_title": "Reading notes",
+      "group": "Paper and exercises"
     },
     {
       "id": "charge-states",

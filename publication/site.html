@@ -9,24 +9,46 @@
   <link rel="stylesheet" href="assets/study.css">
 </head>
 <body>
-  <a class="skip-link" href="#study-content">Skip to notes</a>
-  <header class="masthead">
-    <div class="notebook-label">
-      <span>$kicker &nbsp; / &nbsp; Study notebook</span>
-      <div class="reading-actions">$downloads<a href="$repository_url">shahpoll / GitHub ↗</a></div>
+  <a class="skip-link" href="#study-content">Skip to the study</a>
+  <header class="bar">
+    <div class="wrap bar-inner">
+      <a class="brand" href="#top">
+        <svg width="30" height="32" viewBox="0 0 32 34" aria-hidden="true">
+          <path d="M16 3L28 24H4ZM16 31L4 10H28Z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <g fill="currentColor">
+            <circle cx="16" cy="3" r="2.5"/><circle cx="28" cy="24" r="2.5"/><circle cx="4" cy="24" r="2.5"/>
+            <circle cx="16" cy="31" r="2.5"/><circle cx="4" cy="10" r="2.5"/><circle cx="28" cy="10" r="2.5"/>
+          </g><circle cx="16" cy="17" r="3" fill="#b76822"/>
+        </svg>$kicker</a>
+      <div class="actions">$downloads<a class="action-methods" href="#methods">Data and methods</a><a class="source" href="$repository_url">GitHub ↗</a></div>
     </div>
-    <h1>$title</h1>
-    <p>$subtitle</p>
   </header>
-  <div class="study-layout">
-    <nav class="contents" aria-label="Contents">
-      <div class="contents-label">Contents</div>
-      $navigation
-    </nav>
-    <main id="study-content" class="study-content">
-      $body
-    </main>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Diamond &nbsp; / &nbsp; Electronic structure</p>
+        <h1>$title</h1>
+        <p class="dek">$subtitle</p>
+      </div>
+      <img class="crystal" src="assets/lattice.png" alt="A gold silicon atom with six blue carbon neighbors in diamond.">
+    </div>
+    <div class="layout">
+      <nav class="contents" aria-label="Study contents">
+        <label class="picker" hidden>Section <select aria-label="Choose a section"></select></label>
+        $navigation
+      </nav>
+      <main id="study-content">
+        $body
+      </main>
+    </div>
+    <footer><a href="#top">Back to top ↑</a><a href="$repository_url">Source repository ↗</a></footer>
   </div>
-  <footer class="footer"><a href="#top">Back to top ↑</a></footer>
+  <dialog id="viewer" aria-label="Figure viewer">
+    <div class="toolbar"><span id="figure-name"></span>
+      <button type="button" id="zoom">Actual size</button><button type="button" id="close">Close ✕</button>
+    </div>
+    <div class="viewport"></div><div id="description"></div>
+  </dialog>
+  <script src="assets/reader.js"></script>
 </body>
 </html>

@@ -39,9 +39,9 @@ The program evaluates 1001 equally spaced Fermi points and inserts the two repor
 
 The table gives the minimum inside each interval. At 1.43 eV the neutral and singly negative states tie for the minimum. At 2.14 eV the singly and doubly negative states tie. The endpoints 0 and 5.34 eV mark the band edges. Floating-point output may display 2.14 as 2.1400000000000006.
 
-![Relative formation-energy lines and their lower envelope](../runs/first_study/charge_states/relative_formation_energies.png)
+![Solid segments trace the lowest formation energy. Open circles mark changes in the stable charge at 1.43 and 2.14 eV.](../figures/charge.png)
 
-The direct crossing of q=0 and q=-2 occurs at **1.785 eV**, but it is not a stability boundary: q=-1 is lower by **0.355 eV** there. That is a useful warning against labeling every crossing as a charge transition of the stable envelope.
+In the inset, × marks where the q = 0 and q = −2 lines intersect. Their relative formation energies both vanish at **1.785 eV** above the VBM. At that point the q = −1 line lies **0.355 eV** lower, since 1.43 − 1.785 = −0.355 eV. The pairwise crossing leaves the lower envelope unchanged.
 
 The largest adjacent-crossing residual is about 2.2e-16 eV. Line slopes equal q, shifting every intercept by the same amount leaves stability unchanged, and the nonadjacent crossing is correctly inactive. These are checks of the reconstruction's mathematics, not new agreement with experiment.
 
@@ -56,6 +56,7 @@ At a specified Fermi level and temperature, equilibrium fractions depend on the 
 ## Trace and rerun
 
 - Input: [charge_states.json](../data/charge_states.json).
+- The [plotting script](../figures/teaching.py) verifies its inputs against their recorded hashes before drawing the figure.
 - Results: [intervals](../runs/first_study/charge_states/stable_charge_intervals.csv), [full curves](../runs/first_study/charge_states/relative_formation_energies.csv), [checks](../runs/first_study/charge_states/metrics.json).
 - Input/code snapshots and result hashes: [public provenance](../references/public_provenance.md) ([JSON record](../references/public_provenance.json)). Original execution records remain local and unchanged; the public view explicitly withholds machine paths and commands.
 - Run commands: [README](../README.md#reproduce-the-calculations).

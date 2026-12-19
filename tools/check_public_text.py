@@ -2,7 +2,7 @@
 """Check public text for long dashes and dated work/status notes."""
 from pathlib import Path
 import re
-import subprocess
+import os
 
 ROOT = Path(__file__).resolve().parents[1]
 TIMESTAMP = re.compile(r"\b\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}")
@@ -31,13 +31,48 @@ def audit(root, paths):
     return inspected, failures
 
 
+# The same audit works in a checkout, an extracted archive or a nested preview.
+SKIP_DIRS = {
+    ".git", ".hg", ".svn", ".venv", "venv", "__pycache__", ".pytest_cache",
+    ".cache", ".matplotlib", ".mypy_cache", ".ruff_cache", ".tox", ".nox",
+    "build", "dist", "_site", "tmp", "scratch", "node_modules",
+}
+LOCAL_REPORTS = {
+    "references/local_environment.json", "references/installation.json",
+    "references/package_manifest.json", "references/publication_installation.json",
+    "reports/package_checks.json", "runs/first_study/study_manifest.json",
+}
+
+
+def public_paths(root):
+    """Walk only the distributed study and the selected original run."""
+    for directory, names, files in os.walk(root):
+        folder = Path(directory)
+        rel = folder.relative_to(root)
+        names[:] = sorted(name for name in names if name not in SKIP_DIRS
+                          and not name.startswith(".provenance_test_")
+                          and not name.endswith(".save")
+                          and not (folder / name / "pyvenv.cfg").is_file())
+        if rel == Path("runs"):
+            names[:] = [name for name in names if name == "first_study"]
+        for name in sorted(files):
+            path = rel / name
+            if name == ".DS_Store" or (folder / name).is_symlink():
+                continue
+            if path.as_posix() in LOCAL_REPORTS:
+                continue
+            if path.parts[:2] == ("runs", "first_study") and name in {"manifest.json", "execution.log"}:
+                continue
+            if path.suffix.lower() in {".png", ".pdf", ".pyc", ".pyo", ".h5", ".hdf5", ".npy", ".npz"}:
+                continue
+            yield path
+
+
 def main():
-    result = subprocess.run(["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z"],
-                            cwd=ROOT, capture_output=True, text=True, check=True)
-    inspected, failures = audit(ROOT, sorted(set(filter(None, result.stdout.split("\0")))))
+    inspected, failures = audit(ROOT, public_paths(ROOT))
     if failures:
         raise SystemExit("\n".join(failures))
-    print(f"Checked {inspected} public text files: punctuation and work-date policy passed.")
+    print(f"Checked {inspected} public text files. Punctuation and date checks passed.")
 
 
 if __name__ == "__main__":
