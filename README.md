@@ -37,4 +37,4 @@ Open `build/site/index.html` locally. [Build and editing notes](publication/web-
 
 ## Scope
 
-This study notebook uses published data, symmetry arguments and a two-state teaching model. It contains no new first-principles calculations or experimental measurements. Codex helped draft the explanations and generate the Python code, tests and figures.
+This study notebook uses published data, symmetry arguments and a two-state teaching model. It contains no new first-principles calculations or experimental measurements.
